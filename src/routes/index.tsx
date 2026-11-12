@@ -94,8 +94,8 @@ function Index() {
 function Lineup({ onAdd }: { onAdd: (name: string) => void }) {
   const [type, setType] = useState<"PRE" | "POST">("PRE");
   const flavors = lineup.filter((f) => f.type === type);
-  const [sel, setSel] = useState(lineup[0].name);
-  const f = flavors.find((x) => x.name === sel) ?? flavors[0];
+  const [sel, setSel] = useState("Green Power");
+  const f = flavors.find((x) => x.name === sel) ?? flavors[0]!;
   return (
     <section id="lineup" className="border-b border-foreground">
       <div className="flex flex-wrap items-end justify-between gap-6 p-6 md:px-12 md:pt-12">
