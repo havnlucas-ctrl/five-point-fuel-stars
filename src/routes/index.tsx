@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useCart } from "@/lib/cart";
 import hero from "@/assets/hero-stars.jpg";
 
 export const Route = createFileRoute("/")({
@@ -34,14 +35,9 @@ const lineup = [
 const points = ["Fuel", "Performance", "Recovery", "Vitality", "Ease"];
 
 function Index() {
+  const { add } = useCart();
   return (
     <main className="font-sans">
-      <header className="flex items-center justify-between border-b border-foreground px-6 py-4">
-        <span className="font-display text-2xl tracking-tight">FORMA<Star className="ml-1 inline h-4 w-4 text-berry" /></span>
-        <nav className="hidden gap-8 text-sm font-semibold uppercase tracking-widest md:flex">
-          <a href="#company">Company</a><a href="#lineup">Lineup</a><a href="#points">Five Points</a>
-        </nav>
-      </header>
 
       <section className="grid border-b border-foreground md:grid-cols-2">
         <div className="flex flex-col justify-between gap-10 p-6 md:p-12">
@@ -80,6 +76,7 @@ function Index() {
                 {f.fx.map((x) => <li key={x} className="border border-current px-2 py-0.5">{x}</li>)}
               </ul>
               <p className="mt-auto font-display text-sm tracking-widest">{f.tags}</p>
+              <button onClick={() => add(f.name)} className="self-start border border-current px-5 py-2 font-semibold uppercase tracking-widest hover:opacity-80">Add to cart</button>
             </article>
           ))}
         </div>
