@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ShoppingCart, User, ChevronDown } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import logo from "@/assets/forma-logo.png.asset.json";
 
 type Item = { label: string; to: string; children?: { label: string; to: string }[] };
 const NAV: Item[] = [
@@ -14,7 +15,7 @@ export function SiteHeader() {
   const { count } = useCart();
   return (
     <header className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4 border-b border-foreground bg-background px-6 py-4">
-      <Link to="/" className="font-display text-2xl tracking-tight">FORMA</Link>
+      <Link to="/" aria-label="Forma home"><img src={logo.url} alt="Forma" width={364} height={94} className="h-10 w-auto" /></Link>
       <nav className="flex flex-wrap gap-6 text-sm font-semibold uppercase tracking-widest">
         {NAV.map((n) => (
           <div key={n.label} className="group relative">
