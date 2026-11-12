@@ -10,7 +10,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
   const save = (c: Cart) => { setItems(c); localStorage.setItem("forma-cart", JSON.stringify(c)); };
   const add = (n: string) => save({ ...items, [n]: (items[n] || 0) + 1 });
-  const remove = (n: string) => { const c = { ...items }; if (c[n] > 1) c[n]--; else delete c[n]; save(c); };
+  const remove = (n: string) => { const c = { ...items }; const q = c[n] ?? 0; if (q > 1) c[n] = q - 1; else delete c[n]; save(c); };
   const count = Object.values(items).reduce((a, b) => a + b, 0);
   return <Ctx.Provider value={{ items, add, remove, count }}>{children}</Ctx.Provider>;
 }
