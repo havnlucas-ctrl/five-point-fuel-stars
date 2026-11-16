@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { CartProvider } from "@/lib/cart";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -126,6 +127,7 @@ function RootComponent() {
       <CartProvider>
         <SiteHeader />
         <Outlet />
+        <SiteFooter />
       </CartProvider>
     </QueryClientProvider>
   );
