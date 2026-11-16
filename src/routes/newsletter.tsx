@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Page } from "@/components/Page";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/newsletter")({
   head: () => ({ meta: [
@@ -7,5 +8,5 @@ export const Route = createFileRoute("/newsletter")({
     { property: "og:title", content: "Newsletter — Forma" }, { property: "og:description", content: "Sign up for Forma news and launches." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  component: () => (<Page title="Newsletter"><p>Get launches, recipes and training tips.</p><form onSubmit={(e) => { e.preventDefault(); alert("Thanks for signing up!"); }} className="flex gap-2"><input type="email" required placeholder="you@email.com" className="flex-1 border border-foreground bg-background px-4 py-3" /><button className="bg-foreground px-6 py-3 font-semibold uppercase text-background">Join</button></form></Page>),
+  component: () => (<Page title="Newsletter"><p>Get launches, recipes and training tips.</p><form onSubmit={(e) => { e.preventDefault(); alert("Thanks for signing up!"); }} className="flex flex-col gap-3 sm:flex-row"><input type="email" required aria-label="Email address" placeholder="you@email.com" autoComplete="email" className="flex-1 border border-foreground bg-background px-4 py-3" /><Button type="submit" className="h-12 px-6">Join</Button></form></Page>),
 });

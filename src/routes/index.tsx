@@ -23,7 +23,7 @@ function Index() {
       <img src={hero} alt="Green, berry, golden and chocolate frozen Forma smoothie stars with real fruit" width={1920} height={1088} fetchPriority="high" className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover" />
       <div className="hero-copy site-container relative flex h-full flex-col justify-center py-14 md:py-20">
         <p className="eyebrow hero-enter mb-7 flex items-center gap-2"><Star className="h-3.5 w-3.5" />Frozen performance nutrition</p>
-        <h1 className="hero-enter mb-6 font-display text-6xl leading-[1.04] md:text-8xl"><span className="block">Forma.</span><span className="block">Take Shape.</span></h1>
+        <h1 className="hero-enter mb-6 font-display text-6xl leading-[1.04] md:text-7xl"><span className="block">Forma.</span><span className="block">Take Shape.</span></h1>
         <p className="hero-enter mb-8 max-w-sm text-lg leading-relaxed text-muted-foreground">Frozen performance smoothies for fuel + recovery. Real ingredients. Ready for your next move.</p>
         <div className="hero-enter flex flex-wrap gap-3"><Button asChild size="lg" className="h-12 gap-6 px-6"><a href="#lineup">Explore Flavors<ArrowRight /></a></Button><Button asChild variant="ghost" className="h-12"><Link to="/how-it-works">How it works<ArrowUpRight /></Link></Button></div>
         <p className="hero-enter mt-10 text-xs text-muted-foreground">for·ma /ˈfɔr.mə/ <em>noun</em> — form, shape, figure.</p>
