@@ -1,145 +1,42 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { useCart } from "@/lib/cart";
-import greenImg from "@/assets/forma-green-power.png.asset.json";
-import berryImg from "@/assets/forma-berry-boost.png.asset.json";
-import goldImg from "@/assets/forma-golden-recovery.png.asset.json";
-import cocoaImg from "@/assets/forma-chocolate-repair.png.asset.json";
-import hero from "@/assets/hero-stars.jpg";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, Star, Zap, Dumbbell, Leaf, Clock, Activity } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Lineup } from "@/components/Lineup";
+import { HowItWorks } from "@/components/HowItWorks";
+import { Reveal } from "@/components/Reveal";
+import hero from "@/assets/forma-performance-stars.jpg";
+import originalStars from "@/assets/hero-stars.jpg";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Forma — Take Shape | Frozen Performance Smoothies" },
-      { name: "description", content: "Pre-blended frozen smoothie stars for fuel before and recovery after. Just add liquid, blend, go." },
-      { property: "og:title", content: "Forma — Take Shape" },
-      { property: "og:description", content: "Frozen performance smoothies for fuel + recovery." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
+  head: () => ({ meta: [
+    { title: "Forma — Take Shape | Frozen Performance Smoothies" },
+    { name: "description", content: "Pre-blended frozen smoothie stars for fuel before and recovery after. Discover four real-fruit flavors, just add liquid, blend, and go." },
+    { property: "og:title", content: "Forma — Take Shape" },
+    { property: "og:description", content: "Frozen performance smoothies. Real ingredients. Fuel before. Recovery after." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: Index,
 });
-
-
-const PRE_FX = ["Caffeine", "Beta-alanine", "Sodium + potassium electrolytes", "Citrulline", "Real-fruit carbohydrates", "L-theanine"];
-const POST_FX = ["25 g whey isolate protein", "Organic-fruit fiber", "Sodium + potassium electrolytes", "Magnesium"];
-
-const lineup = [
-  { name: "Green Power", img: greenImg.url, type: "PRE", color: "bg-green text-foreground", fruits: "Green Apple • Pineapple • Kiwi • Lime • Spinach", desc: "Crisp and refreshing, led by green apple, softened by pineapple sweetness, with kiwi for depth and a clean lime finish.", fx: PRE_FX, tags: "Energy • Hydration • Performance" },
-  { name: "Berry Boost", img: berryImg.url, type: "PRE", color: "bg-berry text-background", fruits: "Strawberry • Raspberry • Blueberry • Blackberry", desc: "Strawberry-forward and familiar. Raspberry brightens, blueberry deepens, blackberry bites. Same PRE system as Green Power — choose by flavor, not intensity.", fx: PRE_FX, tags: "Energy • Hydration • Performance" },
-  { name: "Golden Recovery", img: goldImg.url, type: "POST", color: "bg-gold text-foreground", fruits: "Peach • Mango • Pineapple • Orange", desc: "Smooth and peach-forward, with mango for body, pineapple for brightness, and orange for a fresh citrus finish.", fx: POST_FX, tags: "Protein • Replenishment • Recovery" },
-  { name: "Chocolate Repair", img: cocoaImg.url, type: "POST", color: "bg-cocoa text-background", fruits: "Cocoa • Sweet Dark Cherry • Vanilla", desc: "Rich chocolate leads, sweet dark cherry emerges underneath, and a touch of vanilla smooths the finish.", fx: POST_FX, tags: "Protein • Replenishment • Recovery" },
-];
-
-const points = ["Fuel", "Performance", "Recovery", "Vitality", "Ease"];
-
+const points = [{ title: "Fuel", icon: Zap, text: "Useful fuel for what’s ahead." }, { title: "Performance", icon: Activity, text: "Support for your next effort." }, { title: "Recovery", icon: Dumbbell, text: "Replenish. Reset. Come back." }, { title: "Vitality", icon: Leaf, text: "Nutrition for everyday life." }, { title: "Ease", icon: Clock, text: "One less thing to think about." }];
 function Index() {
-  const { add } = useCart();
-  return (
-    <main className="font-sans">
-
-      <section className="grid border-b border-foreground md:grid-cols-2">
-        <div className="flex flex-col justify-between gap-10 p-6 md:p-12">
-          <p className="text-sm text-muted-foreground">for·ma /ˈfɔr.mə/ <em>noun</em> — form, shape, figure.</p>
-          <h1 className="font-display text-7xl leading-[0.85] tracking-tight md:text-9xl">Take<br />Shape.</h1>
-          <p className="max-w-sm text-xl">Frozen performance smoothies for fuel + recovery.</p>
-        </div>
-        <img src={hero} alt="Frozen star-shaped Forma smoothies" width={1600} height={1008} className="h-full w-full object-cover" />
-      </section>
-
-      <section id="company" className="grid gap-10 border-b border-foreground p-6 md:grid-cols-3 md:p-12">
-        <h2 className="font-display text-4xl">Our Company</h2>
-        <div className="space-y-4 text-lg md:col-span-2">
-          <p>Forma makes pre-blended frozen smoothie stars designed around the two sides of performance: <strong>fuel before</strong> and <strong>recovery after</strong>.</p>
-          <p>Each five-point star combines real fruits and vegetables with functional nutrition blended throughout. Just add water or milk, blend, and go — no powders to measure, produce to prep, or separate supplement routine.</p>
-          <div className="grid gap-4 pt-4 sm:grid-cols-2">
-            <div className="border border-foreground p-5"><p className="font-display text-2xl">PRE</p><p className="text-base text-muted-foreground">Lighter and refreshing. Energy, hydration, performance.</p></div>
-            <div className="border border-foreground bg-foreground p-5 text-background"><p className="font-display text-2xl">POST</p><p className="text-base opacity-80">Richer and substantial. Protein, replenishment, recovery.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <Lineup onAdd={add} />
-
-      <section className="grid gap-10 border-b border-foreground p-6 md:grid-cols-3 md:p-12">
-        <h2 className="font-display text-4xl">Why Forma</h2>
-        <div className="space-y-4 text-lg md:col-span-2">
-          <p>One simple frozen format. Two clear use cases: PRE and POST.</p>
-          <p>Both PRE flavors share one functional formula, so you choose on taste without sacrificing performance. Both POST flavors deliver 25 grams of whey isolate protein with organic fruit fiber, carbohydrates, electrolytes, and recovery nutrients.</p>
-          <p className="text-muted-foreground">Built for athletes, gym-goers, college students, and anyone who wants dependable performance nutrition without making a smoothie from scratch.</p>
-        </div>
-      </section>
-
-      <section id="points" className="bg-foreground p-6 text-background md:p-12">
-        <h2 className="font-display text-4xl">The Five Points of Forma</h2>
-        <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-5">
-          {points.map((p, i) => (
-            <div key={p} className="border-t border-background pt-4">
-              <span className="text-sm opacity-60">0{i + 1}</span>
-              <p className="font-display text-3xl">{p}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-12 max-w-2xl text-lg opacity-80">Forma is a frozen performance nutrition system built to make better nutrition simpler, more convenient, and easier to fit into everyday life.</p>
-      </section>
-
-      <footer className="flex justify-between px-6 py-6 text-sm">
-        <span className="font-display">FORMA</span><span>Take Shape.</span>
-      </footer>
-    </main>
-  );
-}
-
-function Lineup({ onAdd }: { onAdd: (name: string) => void }) {
-  const [type, setType] = useState<"PRE" | "POST">("PRE");
-  const flavors = lineup.filter((f) => f.type === type);
-  const [sel, setSel] = useState("Green Power");
-  const f = flavors.find((x) => x.name === sel) ?? flavors[0]!;
-  return (
-    <section id="lineup" className="border-b border-foreground">
-      <div className="flex flex-wrap items-end justify-between gap-6 p-6 md:px-12 md:pt-12">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Choose your moment</p>
-          <h2 className="font-display text-4xl md:text-5xl">The Lineup</h2>
-        </div>
-        <div role="tablist" className="flex border border-foreground">
-          {(["PRE", "POST"] as const).map((t) => (
-            <button key={t} role="tab" aria-selected={type === t}
-              onClick={() => { setType(t); setSel(lineup.find((x) => x.type === t)!.name); }}
-              className={`px-6 py-3 font-display text-sm tracking-widest transition ${type === t ? "bg-foreground text-background" : "hover:bg-muted"}`}>
-              {t}-WORKOUT
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="flex gap-3 px-6 pb-6 md:px-12">
-        {flavors.map((x) => (
-          <button key={x.name} onClick={() => setSel(x.name)} aria-pressed={x.name === f.name}
-            className={`flex items-center gap-3 border px-4 py-2 text-sm font-semibold uppercase tracking-wide transition ${x.name === f.name ? `${x.color} border-foreground` : "border-foreground/30 hover:border-foreground"}`}>
-            <img src={x.img} alt="" className="h-8 w-8 object-contain" />{x.name}
-          </button>
-        ))}
-      </div>
-      <div className={`${f.color} grid items-center gap-8 border-t border-foreground p-6 md:grid-cols-2 md:p-12`}>
-        <div className="flex justify-center">
-          <img key={f.name} src={f.img} alt={`${f.name} ${f.type.toLowerCase()}-workout package with fruit and smoothie stars`} className="max-h-[440px] w-auto animate-in fade-in zoom-in-95 duration-500 drop-shadow-2xl" />
-        </div>
-        <div className="flex flex-col gap-5">
-          <span className="self-start border border-current px-3 py-1 text-xs font-semibold tracking-widest">{f.type}-WORKOUT</span>
-          <h3 className="font-display text-5xl leading-none md:text-6xl">{f.name}</h3>
-          <p className="font-semibold uppercase tracking-wide">{f.fruits}</p>
-          <p className="text-lg opacity-90">{f.desc}</p>
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest opacity-70">Functional nutrition</p>
-            <ul className="flex flex-wrap gap-2 text-sm">
-              {f.fx.map((x) => <li key={x} className="border border-current px-2 py-0.5">{x}</li>)}
-            </ul>
-          </div>
-          <p className="font-display text-sm tracking-widest">{f.tags}</p>
-          <button onClick={() => onAdd(f.name)} className="self-start border-2 border-current px-6 py-3 font-semibold uppercase tracking-widest transition hover:opacity-80">Add to cart</button>
-        </div>
+  return <main>
+    <section className="forma-hero relative isolate overflow-hidden">
+      <img src={hero} alt="Green, berry, golden and chocolate frozen Forma smoothie stars with real fruit" width={1920} height={1088} fetchPriority="high" className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover" />
+      <div className="hero-copy site-container relative flex h-full flex-col justify-center py-14 md:py-20">
+        <p className="eyebrow hero-enter mb-7 flex items-center gap-2"><Star className="h-3.5 w-3.5" />Frozen performance nutrition</p>
+        <h1 className="hero-enter mb-6 font-display text-6xl leading-[1.04] md:text-7xl"><span className="block">Forma.</span><span className="block">Take Shape.</span></h1>
+        <p className="hero-enter mb-8 max-w-sm text-lg leading-relaxed text-muted-foreground">Frozen performance smoothies for fuel + recovery. Real ingredients. Ready for your next move.</p>
+        <div className="hero-enter flex flex-wrap gap-3"><Button asChild size="lg" className="h-12 gap-6 px-6"><a href="#lineup">Explore Flavors<ArrowRight /></a></Button><Button asChild variant="ghost" className="h-12"><Link to="/how-it-works">How it works<ArrowUpRight /></Link></Button></div>
+        <p className="hero-enter mt-10 text-xs text-muted-foreground">for·ma /ˈfɔr.mə/ <em>noun</em> — form, shape, figure.</p>
       </div>
     </section>
-  );
+    <div className="border-y border-border bg-background"><div className="site-container grid grid-cols-2 gap-y-5 py-6 text-xs font-semibold sm:grid-cols-4">{["Real fruits + vegetables", "Functional nutrition", "PRE fuel + POST recovery", "Just add liquid & blend"].map(text => <div key={text} className="flex items-center justify-center gap-2"><Star className="h-3 w-3 text-muted-foreground" />{text}</div>)}</div></div>
+    <Reveal><Lineup /></Reveal>
+    <HowItWorks />
+    <section className="section-shell grid items-center gap-12 lg:grid-cols-2">
+      <Reveal className="overflow-hidden rounded-lg"><img src={originalStars} alt="Forma green and berry frozen smoothie stars" width={1600} height={1008} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" /></Reveal>
+      <Reveal><p className="eyebrow">Our company</p><h2 className="section-title mb-6">Good nutrition.<br />In great shape.</h2><p className="mb-4 leading-relaxed text-muted-foreground">Forma makes pre-blended frozen smoothie stars designed around the two sides of performance: <strong className="text-foreground">fuel before</strong> and <strong className="text-foreground">recovery after.</strong></p><p className="mb-6 leading-relaxed text-muted-foreground">Each five-point star combines real fruits and vegetables with functional nutrition blended throughout. Just add water or milk, blend, and go — no powders to measure, produce to prep, or separate supplement routine.</p><Button asChild variant="outline" className="h-11 gap-6"><Link to="/about">Our Story<ArrowUpRight /></Link></Button></Reveal>
+    </section>
+    <section className="border-y border-border"><div className="section-shell"><Reveal><p className="eyebrow">Why Forma</p><div className="grid gap-6 md:grid-cols-2"><h2 className="section-title">Two moments.<br />One simple format.</h2><p className="max-w-lg leading-relaxed text-muted-foreground">Built for athletes, gym-goers, college students, and anyone who wants dependable performance nutrition without making a smoothie from scratch.</p></div></Reveal><div className="mt-10 grid gap-5 md:grid-cols-2"><Reveal className="moment-item bg-pre-soft"><Zap className="mb-7 h-6 w-6" /><p className="eyebrow">Before the workout</p><h3 className="mb-3 font-display text-3xl">PRE. Go all in.</h3><p className="mb-5 leading-relaxed text-muted-foreground">Lighter and refreshing. Both PRE flavors share one functional formula, so you choose on taste without sacrificing performance.</p><p className="text-xs font-semibold uppercase tracking-widest">Energy • Hydration • Performance</p></Reveal><Reveal className="moment-item bg-post-soft"><Dumbbell className="mb-7 h-6 w-6" /><p className="eyebrow">After the workout</p><h3 className="mb-3 font-display text-3xl">POST. Build back.</h3><p className="mb-5 leading-relaxed text-muted-foreground">Richer and substantial. Both POST flavors deliver 25 grams of whey isolate protein with organic fruit fiber, carbohydrates, electrolytes, and recovery nutrients.</p><p className="text-xs font-semibold uppercase tracking-widest">Protein • Replenishment • Recovery</p></Reveal></div></div></section>
+    <section className="bg-foreground text-background"><div className="section-shell"><Reveal><p className="eyebrow text-background/60">The five points of Forma</p><h2 className="section-title">Purpose in every point.</h2></Reveal><div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-5">{points.map((p, i) => <Reveal key={p.title}><div className="mb-5 flex items-center justify-between border-t border-background/25 pt-4"><p.icon className="h-5 w-5" strokeWidth={1.5} /><span className="text-xs text-background/50">0{i + 1}</span></div><h3 className="mb-3 font-display text-xl">{p.title}</h3><p className="text-sm leading-relaxed text-background/65">{p.text}</p></Reveal>)}</div><p className="mt-12 max-w-2xl text-base leading-relaxed text-background/65">Forma is a frozen performance nutrition system built to make better nutrition simpler, more convenient, and easier to fit into everyday life.</p></div></section>
+  </main>;
 }

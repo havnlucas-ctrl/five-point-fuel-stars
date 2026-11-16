@@ -1,44 +1,31 @@
-import { Link } from "@tanstack/react-router";
-import { ShoppingCart, User, ChevronDown } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { ShoppingBag, User, Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { useState, useEffect } from "react";
 import { useCart } from "@/lib/cart";
+import { Button } from "@/components/ui/button";
 import logo from "@/assets/forma-logo.png.asset.json";
 
-type Item = { label: string; to: string; children?: { label: string; to: string }[] };
-const NAV: Item[] = [
-  { label: "Home", to: "/" },
-  { label: "Contacts", to: "/contact", children: [{ label: "FAQs", to: "/faq" }] },
-  { label: "Our Story", to: "/about", children: [{ label: "The Team", to: "/team" }, { label: "About", to: "/about" }, { label: "Newsletter", to: "/newsletter" }] },
-  { label: "Fundraising", to: "/fundraising", children: [{ label: "Donations", to: "/donations" }] },
-];
-
+const storyLinks = [{ label: "About", to: "/about" }, { label: "The Team", to: "/team" }, { label: "Newsletter", to: "/newsletter" }, { label: "Fundraising", to: "/fundraising" }, { label: "Donations", to: "/donations" }] as const;
+const nav = [{ label: "Home", to: "/" }, { label: "Our Products", to: "/products" }, { label: "How It Works", to: "/how-it-works" }] as const;
 export function SiteHeader() {
   const { count } = useCart();
-  return (
-    <header className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4 border-b border-foreground bg-background px-6 py-4">
-      <Link to="/" aria-label="Forma home"><img src={logo.url} alt="Forma" width={364} height={94} className="h-10 w-auto" /></Link>
-      <nav className="flex flex-wrap gap-6 text-sm font-semibold uppercase tracking-widest">
-        {NAV.map((n) => (
-          <div key={n.label} className="group relative">
-            <Link to={n.to as "/"} className="flex items-center gap-1 py-1 hover:text-berry">
-              {n.label}{n.children && <ChevronDown className="h-3 w-3" />}
-            </Link>
-            {n.children && (
-              <div className="invisible absolute left-0 top-full z-50 min-w-44 border border-foreground bg-background opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                {n.children.map((c) => (
-                  <Link key={c.label} to={c.to as "/"} className="block px-4 py-3 hover:bg-foreground hover:text-background">{c.label}</Link>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
+  const [open, setOpen] = useState(false);
+  const path = useRouterState({ select: s => s.location.pathname });
+  useEffect(() => { setOpen(false); }, [path]);
+  return <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+    <div className="site-container flex h-20 items-center justify-between gap-4">
+      <Link to="/" aria-label="Forma home"><img src={logo.url} alt="Forma" width={364} height={94} className="h-9 w-auto md:h-10" /></Link>
+      <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+        {nav.map(n => <Button asChild variant="ghost" key={n.to} className={`px-4 ${path === n.to ? "text-foreground" : "text-muted-foreground"}`}><Link to={n.to} aria-current={path === n.to ? "page" : undefined}>{n.label}</Link></Button>)}
+        <div className="group relative"><Button asChild variant="ghost" className="text-muted-foreground"><Link to="/about">Our Story<ChevronDown className="h-3 w-3" /></Link></Button><div className="nav-dropdown invisible absolute left-0 top-full min-w-48 rounded-lg border border-border bg-background p-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">{storyLinks.map(n => <Button asChild variant="ghost" key={n.to} className="w-full justify-start"><Link to={n.to}>{n.label}</Link></Button>)}</div></div>
       </nav>
-      <div className="flex items-center gap-3">
-        <Link to="/login" className="flex items-center gap-1 border border-foreground px-3 py-1.5 text-sm font-semibold uppercase hover:bg-foreground hover:text-background"><User className="h-4 w-4" />Login</Link>
-        <Link to="/cart" className="relative flex items-center gap-1 bg-foreground px-3 py-1.5 text-sm font-semibold uppercase text-background" aria-label="Cart">
-          <ShoppingCart className="h-4 w-4" />Cart
-          {count > 0 && <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-berry text-xs text-background">{count}</span>}
-        </Link>
+      <div className="flex items-center gap-1.5 md:gap-3">
+        <Button asChild variant="ghost" size="icon" title="Login"><Link to="/login" aria-label="Login"><User strokeWidth={1.5} /></Link></Button>
+        <Button asChild variant="ghost" size="icon" className="relative" title="Cart"><Link to="/cart" aria-label={`Cart${count ? `, ${count} items` : ""}`}><ShoppingBag strokeWidth={1.5} />{count > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] text-primary-foreground">{count}</span>}</Link></Button>
+        <Button asChild className="hidden h-10 px-5 sm:inline-flex"><Link to="/shop">Shop<ArrowUpRight /></Link></Button>
+        <Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="lg:hidden">{open ? <X /> : <Menu />}</Button>
       </div>
-    </header>
-  );
+    </div>
+    {open && <nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-menu max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background px-6 py-5 lg:hidden">{[...nav, { label: "Our Story", to: "/about" } as const, { label: "Shop", to: "/shop" } as const].map(n => <Button asChild variant="ghost" key={n.to} className="h-12 w-full justify-between text-lg"><Link to={n.to}>{n.label}<ArrowUpRight /></Link></Button>)}<div className="mt-4 grid grid-cols-2 gap-1 border-t border-border pt-4">{[...storyLinks.filter(n => n.to !== "/about"), { label: "Contacts", to: "/contact" } as const, { label: "FAQs", to: "/faq" } as const].map(n => <Button asChild variant="ghost" key={n.to} className="justify-start text-muted-foreground"><Link to={n.to}>{n.label}</Link></Button>)}</div></nav>}
+  </header>;
 }
