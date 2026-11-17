@@ -222,3 +222,15 @@ footer a:hover { color: var(--berry); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
   .reveal-ready { opacity: 1; transform: none; }
 }
+
+@keyframes blender-shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-2px) rotate(-0.5deg) } 75% { transform: translateX(2px) rotate(0.5deg) } }
+@keyframes blender-swirl { from { filter: hue-rotate(0) brightness(1) } 50% { filter: brightness(1.15) } to { filter: brightness(1) } }
+@keyframes star-drop { from { transform: translate(-50%, -80px) rotate(-30deg); opacity: 0 } to { transform: translate(-50%, 0) rotate(0); opacity: 1 } }
+@keyframes reveal-in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes star-pulse { 0%,100% { opacity: 1 } 50% { opacity: .7 } }
+.blender-shake { animation: blender-shake .12s linear infinite; }
+.blender-swirl { animation: blender-swirl .6s ease-in-out infinite; }
+.star-drop { animation: star-drop .5s cubic-bezier(.3,1.4,.6,1) both; }
+.reveal-in { animation: reveal-in .4s ease-out both; }
+.star-pulse { animation: star-pulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .blender-shake,.blender-swirl,.star-drop,.reveal-in,.star-pulse { animation: none; } }

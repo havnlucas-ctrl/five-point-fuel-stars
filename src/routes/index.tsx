@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Lineup } from "@/components/Lineup";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Reveal } from "@/components/Reveal";
+import { SmoothieBlender } from "@/components/SmoothieBlender";
 import hero from "@/assets/forma-performance-stars.jpg";
 import originalStars from "@/assets/hero-stars.jpg";
 
@@ -31,6 +32,7 @@ function Index() {
     </section>
     <div className="border-y border-border bg-background"><div className="site-container grid grid-cols-2 gap-y-5 py-6 text-xs font-semibold sm:grid-cols-4">{["Real fruits + vegetables", "Functional nutrition", "PRE fuel + POST recovery", "Just add liquid & blend"].map(text => <div key={text} className="flex items-center justify-center gap-2"><Star className="h-3 w-3 text-muted-foreground" />{text}</div>)}</div></div>
     <Reveal><Lineup /></Reveal>
+    <SmoothieBlender />
     <HowItWorks />
     <section className="section-shell grid items-center gap-12 lg:grid-cols-2">
       <Reveal className="overflow-hidden rounded-lg"><img src={originalStars} alt="Forma green and berry frozen smoothie stars" width={1600} height={1008} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" /></Reveal>
