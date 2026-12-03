@@ -232,3 +232,34 @@ footer a:hover { color: var(--berry); }
 .star-drop { animation: star-drop .5s cubic-bezier(.3,1.4,.6,1) both; }
 .reveal-in { animation: reveal-in .4s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .blender-shake,.blender-swirl,.star-drop,.reveal-in { animation: none; } }
+
+/* Commerce + scroll art direction */
+.option-card { display: flex; flex-direction: column; text-align: left; padding: 1.1rem 1.2rem; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); transition: border-color .2s, transform .2s, box-shadow .2s; }
+.option-card:hover { transform: translateY(-2px); }
+.option-card.is-selected { border-color: var(--foreground); box-shadow: 0 0 0 1px var(--foreground); }
+.option-card.is-plan { background: color-mix(in oklab, var(--gold) 12%, var(--card)); }
+.option-dot { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 999px; border: 1.5px solid var(--border); }
+.option-card.is-selected .option-dot { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+.combo-stage .product-image { position: absolute; width: 60%; height: 80%; }
+.combo-a { left: 4%; transform: rotate(-5deg); } .combo-b { right: 4%; transform: rotate(5deg); }
+.combo-card { display: block; padding: 2rem; border-radius: 12px; background: var(--muted); transition: transform .4s, box-shadow .4s; }
+.combo-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-product); }
+.pdp-enter { animation: enter .5s ease-out both; }
+.showcase-pin { overflow: hidden; padding-bottom: 4rem; }
+.showcase-track { display: flex; gap: 1.5rem; padding-inline: max(1.5rem, calc((100vw - 1200px) / 2)); will-change: transform; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.showcase-card { flex: 0 0 min(80vw, 360px); scroll-snap-align: start; padding: 1.5rem; border-radius: 12px; }
+.showcase-card.bg-berry { background: color-mix(in oklab, var(--berry) 35%, var(--background)); }
+.showcase-card.bg-cocoa { background: color-mix(in oklab, var(--cocoa) 30%, var(--background)); }
+.showcase-card.bg-green { background: color-mix(in oklab, var(--green) 55%, var(--background)); }
+.showcase-card.bg-gold { background: color-mix(in oklab, var(--gold) 50%, var(--background)); }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .showcase-pin { position: sticky; top: 5rem; height: calc(100vh - 5rem); }
+  .showcase-track { overflow: visible; }
+  .showcase-card { flex-basis: 380px; }
+}
+.parallax { will-change: transform; }
+.reveal-ready.reveal-scale { transform: scale(.94); }
+.reveal-ready.reveal-left { transform: translateX(-40px); }
+.reveal-ready.reveal-scale.is-visible, .reveal-ready.reveal-left.is-visible { transform: none; }
+.policy h2 { font-family: var(--font-display); font-size: 1.4rem; margin-top: 2.5rem; margin-bottom: .75rem; }
+.policy ul, .policy ol { padding-left: 1.25rem; display: grid; gap: .5rem; } .policy ul { list-style: disc; } .policy ol { list-style: decimal; }
