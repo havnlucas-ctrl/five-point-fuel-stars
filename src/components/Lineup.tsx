@@ -36,7 +36,7 @@ export function Lineup() {
           <p className="mb-6 max-w-lg text-base leading-relaxed text-muted-foreground">{flavor.desc}</p>
           <div className="border-y border-border py-5"><p className="mb-3 text-xs font-semibold uppercase tracking-widest">Functional nutrition</p><ul className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">{flavor.fx.map(x => <li key={x} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />{x}</li>)}</ul></div>
           <p className="my-5 text-sm font-semibold">{flavor.tags}</p>
-          <Button size="lg" className="h-13 w-full justify-between px-6 sm:max-w-xs" onClick={() => { add(flavor.name); setAdded(flavor.name); }}>{added === flavor.name ? <><span>Added to cart</span><Check /></> : <><span>Add to cart</span><Plus /></>}</Button>
+          <Button size="lg" className="h-13 w-full justify-between px-6 sm:max-w-xs" onClick={() => { add(flavor.slug, "10-pack"); setAdded(flavor.name); }}>{added === flavor.name ? <><span>Added to cart</span><Check /></> : <><span>Add to cart</span><Plus /></>}</Button>
           <span role="status" className="sr-only">{added ? `${added} added to cart` : ""}</span>
         </div>
       </div>

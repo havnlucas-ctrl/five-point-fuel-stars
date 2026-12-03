@@ -80,7 +80,7 @@ export function SmoothieBlender() {
                     <div key={k} className="rounded-md bg-background/15 p-3"><dd className="font-display text-2xl">{v}</dd><dt className="text-[10px] uppercase tracking-widest opacity-75">{k}</dt></div>))}
                 </dl>
                 <p className="mb-6 text-sm opacity-85">{f.tags}</p>
-                <Button variant="secondary" className="w-full justify-between" onClick={() => { add(f.name); setAdded(true); }}>
+                <Button variant="secondary" className="w-full justify-between" onClick={() => { add(f.slug, "10-pack"); setAdded(true); }}>
                   {added ? <>Added to cart<Check /></> : <>Add {f.name} to cart<Plus /></>}
                 </Button>
                 <p className="mt-3 text-[10px] opacity-60">Nutrition values are illustrative estimates.</p>
