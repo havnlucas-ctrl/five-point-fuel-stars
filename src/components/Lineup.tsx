@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Plus, Zap, Dumbbell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { lineup } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 
-export function Lineup() {
-  const [type, setType] = useState<"PRE" | "POST">("PRE");
+export function Lineup({ initialType = "PRE" }: { initialType?: "PRE" | "POST" }) {
+  const [type, setType] = useState<"PRE" | "POST">(initialType);
+  useEffect(() => { setType(initialType); }, [initialType]);
   const [selected, setSelected] = useState("Green Power");
   const [added, setAdded] = useState<string | null>(null);
   const { add } = useCart();
@@ -34,6 +36,7 @@ export function Lineup() {
           <h3 className="mb-4 font-display text-4xl leading-tight md:text-5xl">{flavor.name}</h3>
           <p className="mb-5 text-sm font-semibold leading-relaxed">{flavor.fruits}</p>
           <p className="mb-6 max-w-lg text-base leading-relaxed text-muted-foreground">{flavor.desc}</p>
+          <Link to="/products/$slug" params={{ slug: flavor.slug }} className="mb-6 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">View full details<ArrowRight className="h-4 w-4" /></Link>
           <div className="border-y border-border py-5"><p className="mb-3 text-xs font-semibold uppercase tracking-widest">Functional nutrition</p><ul className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">{flavor.fx.map(x => <li key={x} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />{x}</li>)}</ul></div>
           <p className="my-5 text-sm font-semibold">{flavor.tags}</p>
           <Button size="lg" className="h-13 w-full justify-between px-6 sm:max-w-xs" onClick={() => { add(flavor.slug, "10-pack"); setAdded(flavor.name); }}>{added === flavor.name ? <><span>Added to cart</span><Check /></> : <><span>Add to cart</span><Plus /></>}</Button>

@@ -5,6 +5,9 @@ import { Lineup } from "@/components/Lineup";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Reveal } from "@/components/Reveal";
 import { SmoothieBlender } from "@/components/SmoothieBlender";
+import { ProductShowcase } from "@/components/ProductShowcase";
+import { ComboCards } from "@/components/ComboCards";
+import { useEffect } from "react";
 import hero from "@/assets/forma-performance-stars.jpg";
 import originalStars from "@/assets/hero-stars.jpg";
 
@@ -19,6 +22,13 @@ export const Route = createFileRoute("/")({
 });
 const points = [{ title: "Fuel", icon: Zap, text: "Useful fuel for what’s ahead." }, { title: "Performance", icon: Activity, text: "Support for your next effort." }, { title: "Recovery", icon: Dumbbell, text: "Replenish. Reset. Come back." }, { title: "Vitality", icon: Leaf, text: "Nutrition for everyday life." }, { title: "Ease", icon: Clock, text: "One less thing to think about." }];
 function Index() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => document.documentElement.style.setProperty("--hero-y", `${Math.min(window.scrollY, 900) * 0.3}px`)); };
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+  }, []);
   return <main>
     <section className="forma-hero relative isolate overflow-hidden">
       <img src={hero} alt="Green, berry, golden and chocolate frozen Forma smoothie stars with real fruit" width={1920} height={1088} fetchPriority="high" className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover" />
@@ -32,7 +42,9 @@ function Index() {
     </section>
     <div className="border-y border-border bg-background"><div className="site-container grid grid-cols-2 gap-y-5 py-6 text-xs font-semibold sm:grid-cols-4">{["Real fruits + vegetables", "Functional nutrition", "PRE fuel + POST recovery", "Just add liquid & blend"].map(text => <div key={text} className="flex items-center justify-center gap-2"><Star className="h-3 w-3 text-muted-foreground" />{text}</div>)}</div></div>
     <Reveal><Lineup /></Reveal>
+    <ProductShowcase />
     <SmoothieBlender />
+    <Reveal><ComboCards /></Reveal>
     <HowItWorks />
     <section className="section-shell grid items-center gap-12 lg:grid-cols-2">
       <Reveal className="overflow-hidden rounded-lg"><img src={originalStars} alt="Forma green and berry frozen smoothie stars" width={1600} height={1008} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" /></Reveal>

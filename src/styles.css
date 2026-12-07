@@ -263,3 +263,7 @@ footer a:hover { color: var(--berry); }
 .reveal-ready.reveal-scale.is-visible, .reveal-ready.reveal-left.is-visible { transform: none; }
 .policy h2 { font-family: var(--font-display); font-size: 1.4rem; margin-top: 2.5rem; margin-bottom: .75rem; }
 .policy ul, .policy ol { padding-left: 1.25rem; display: grid; gap: .5rem; } .policy ul { list-style: disc; } .policy ol { list-style: decimal; }
+
+/* Hero parallax driven by --hero-y (set on scroll, skipped for reduced motion) */
+.hero-photo { transform: translate3d(0, var(--hero-y, 0px), 0) scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .hero-photo { transform: none; } }

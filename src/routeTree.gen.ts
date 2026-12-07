@@ -19,8 +19,10 @@ import { Route as FundraisingRouteImport } from './routes/fundraising'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
+import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as WarrantyRouteImport } from './routes/warranty'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 
@@ -74,6 +76,11 @@ const NewsletterRoute = NewsletterRouteImport.update({
   path: '/newsletter',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReturnsRoute = ReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -82,6 +89,11 @@ const ShopRoute = ShopRouteImport.update({
 const TeamRoute = TeamRouteImport.update({
   id: '/team',
   path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WarrantyRoute = WarrantyRouteImport.update({
+  id: '/warranty',
+  path: '/warranty',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
@@ -106,8 +118,10 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
+  '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/team': typeof TeamRoute
+  '/warranty': typeof WarrantyRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
 }
@@ -122,8 +136,10 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
+  '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/team': typeof TeamRoute
+  '/warranty': typeof WarrantyRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products': typeof ProductsIndexRoute
 }
@@ -139,8 +155,10 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
+  '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/team': typeof TeamRoute
+  '/warranty': typeof WarrantyRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
 }
@@ -157,8 +175,10 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/login'
     | '/newsletter'
+    | '/returns'
     | '/shop'
     | '/team'
+    | '/warranty'
     | '/products/$slug'
     | '/products/'
   fileRoutesByTo: FileRoutesByTo
@@ -173,8 +193,10 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/login'
     | '/newsletter'
+    | '/returns'
     | '/shop'
     | '/team'
+    | '/warranty'
     | '/products/$slug'
     | '/products'
   id:
@@ -189,8 +211,10 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/login'
     | '/newsletter'
+    | '/returns'
     | '/shop'
     | '/team'
+    | '/warranty'
     | '/products/$slug'
     | '/products/'
   fileRoutesById: FileRoutesById
@@ -206,8 +230,10 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   LoginRoute: typeof LoginRoute
   NewsletterRoute: typeof NewsletterRoute
+  ReturnsRoute: typeof ReturnsRoute
   ShopRoute: typeof ShopRoute
   TeamRoute: typeof TeamRoute
+  WarrantyRoute: typeof WarrantyRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
 }
@@ -284,6 +310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsletterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/returns': {
+      id: '/returns'
+      path: '/returns'
+      fullPath: '/returns'
+      preLoaderRoute: typeof ReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
@@ -296,6 +329,13 @@ declare module '@tanstack/react-router' {
       path: '/team'
       fullPath: '/team'
       preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/warranty': {
+      id: '/warranty'
+      path: '/warranty'
+      fullPath: '/warranty'
+      preLoaderRoute: typeof WarrantyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/': {
@@ -326,8 +366,10 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   LoginRoute: LoginRoute,
   NewsletterRoute: NewsletterRoute,
+  ReturnsRoute: ReturnsRoute,
   ShopRoute: ShopRoute,
   TeamRoute: TeamRoute,
+  WarrantyRoute: WarrantyRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   ProductsIndexRoute: ProductsIndexRoute,
 }
