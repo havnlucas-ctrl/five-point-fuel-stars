@@ -25,10 +25,10 @@ export function ProductShowcase() {
   return <section ref={wrap} className="showcase relative bg-foreground text-background">
     <div className="showcase-pin">
       <div className="site-container pb-8 pt-16"><p className="eyebrow text-background/60">The full lineup</p><h2 className="section-title">Four flavors. Two moments.</h2></div>
-      <div ref={track} className="showcase-track">{lineup.map((f, i) => <Link key={f.slug} to="/products/$slug" params={{ slug: f.slug }} className={`showcase-card ${f.color.split(" ")[0]} group`}>
-        <span className="text-xs font-semibold uppercase tracking-widest text-foreground">0{i + 1} · {f.type}</span>
+      <div ref={track} className="showcase-track">{lineup.map((f, i) => <Link key={f.slug} to="/products/$slug" params={{ slug: f.slug }} className={`showcase-card flavor-art ${f.color.split(" ")[0]} group`}>
+        <span className="text-xs font-semibold uppercase tracking-widest text-stage-foreground">0{i + 1} · {f.type}</span>
         <img src={f.img} alt={`${f.name} package`} loading="lazy" className="mx-auto my-4 h-64 w-auto object-contain drop-shadow-xl transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-105" />
-        <div className="flex items-end justify-between text-foreground"><div><h3 className="font-display text-2xl">{f.name}</h3><p className="text-sm">From {formatPrice(f.options[0]!.price)}</p></div><ArrowUpRight /></div>
+        <div className="flex items-end justify-between text-stage-foreground"><div><h3 className="font-display text-2xl">{f.name}</h3><p className="text-sm">From {formatPrice(f.options[0]?.price ?? 0)}</p></div><ArrowUpRight /></div>
       </Link>)}</div>
     </div>
   </section>;

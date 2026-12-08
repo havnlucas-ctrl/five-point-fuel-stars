@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Star, Zap, Dumbbell, Leaf, Clock, Activity } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Star, Zap, Dumbbell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Lineup } from "@/components/Lineup";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Reveal } from "@/components/Reveal";
 import { SmoothieBlender } from "@/components/SmoothieBlender";
 import { ProductShowcase } from "@/components/ProductShowcase";
+import { StarExplorer } from "@/components/StarExplorer";
 import { ComboCards } from "@/components/ComboCards";
 import { useEffect } from "react";
 import hero from "@/assets/forma-performance-stars.jpg";
@@ -20,7 +21,6 @@ export const Route = createFileRoute("/")({
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }), component: Index,
 });
-const points = [{ title: "Fuel", icon: Zap, text: "Useful fuel for what’s ahead." }, { title: "Performance", icon: Activity, text: "Support for your next effort." }, { title: "Recovery", icon: Dumbbell, text: "Replenish. Reset. Come back." }, { title: "Vitality", icon: Leaf, text: "Nutrition for everyday life." }, { title: "Ease", icon: Clock, text: "One less thing to think about." }];
 function Index() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -51,6 +51,6 @@ function Index() {
       <Reveal><p className="eyebrow">Our company</p><h2 className="section-title mb-6">Good nutrition.<br />In great shape.</h2><p className="mb-4 leading-relaxed text-muted-foreground">Forma makes pre-blended frozen smoothie stars designed around the two sides of performance: <strong className="text-foreground">fuel before</strong> and <strong className="text-foreground">recovery after.</strong></p><p className="mb-6 leading-relaxed text-muted-foreground">Each five-point star combines real fruits and vegetables with functional nutrition blended throughout. Just add water or milk, blend, and go — no powders to measure, produce to prep, or separate supplement routine.</p><Button asChild variant="outline" className="h-11 gap-6"><Link to="/about">Our Story<ArrowUpRight /></Link></Button></Reveal>
     </section>
     <section className="border-y border-border"><div className="section-shell"><Reveal><p className="eyebrow">Why Forma</p><div className="grid gap-6 md:grid-cols-2"><h2 className="section-title">Two moments.<br />One simple format.</h2><p className="max-w-lg leading-relaxed text-muted-foreground">Built for athletes, gym-goers, college students, and anyone who wants dependable performance nutrition without making a smoothie from scratch.</p></div></Reveal><div className="mt-10 grid gap-5 md:grid-cols-2"><Reveal className="moment-item bg-pre-soft"><Zap className="mb-7 h-6 w-6" /><p className="eyebrow">Before the workout</p><h3 className="mb-3 font-display text-3xl">PRE. Go all in.</h3><p className="mb-5 leading-relaxed text-muted-foreground">Lighter and refreshing. Both PRE flavors share one functional formula, so you choose on taste without sacrificing performance.</p><p className="text-xs font-semibold uppercase tracking-widest">Energy • Hydration • Performance</p></Reveal><Reveal className="moment-item bg-post-soft"><Dumbbell className="mb-7 h-6 w-6" /><p className="eyebrow">After the workout</p><h3 className="mb-3 font-display text-3xl">POST. Build back.</h3><p className="mb-5 leading-relaxed text-muted-foreground">Richer and substantial. Both POST flavors deliver 25 grams of whey isolate protein with organic fruit fiber, carbohydrates, electrolytes, and recovery nutrients.</p><p className="text-xs font-semibold uppercase tracking-widest">Protein • Replenishment • Recovery</p></Reveal></div></div></section>
-    <section className="bg-foreground text-background"><div className="section-shell"><Reveal><p className="eyebrow text-background/60">The five points of Forma</p><h2 className="section-title">Purpose in every point.</h2></Reveal><div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-5">{points.map((p, i) => <Reveal key={p.title}><div className="mb-5 flex items-center justify-between border-t border-background/25 pt-4"><p.icon className="h-5 w-5" strokeWidth={1.5} /><span className="text-xs text-background/50">0{i + 1}</span></div><h3 className="mb-3 font-display text-xl">{p.title}</h3><p className="text-sm leading-relaxed text-background/65">{p.text}</p></Reveal>)}</div><p className="mt-12 max-w-2xl text-base leading-relaxed text-background/65">Forma is a frozen performance nutrition system built to make better nutrition simpler, more convenient, and easier to fit into everyday life.</p></div></section>
+    <section className="border-t border-border bg-background"><div className="section-shell"><Reveal><p className="eyebrow">The five points of Forma</p><h2 className="section-title">Purpose in every point.</h2></Reveal><StarExplorer /><p className="max-w-2xl leading-relaxed text-muted-foreground">Forma is a frozen performance nutrition system built to make better nutrition simpler, more convenient, and easier to fit into everyday life.</p></div></section>
   </main>;
 }

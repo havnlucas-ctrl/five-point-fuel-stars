@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Page } from "@/components/Page";
+import { Plus, Minus } from "lucide-react";
+import { faqs } from "@/lib/faq";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({ meta: [
@@ -7,5 +8,5 @@ export const Route = createFileRoute("/faq")({
     { property: "og:title", content: "FAQs — Forma" }, { property: "og:description", content: "Frequently asked questions about Forma smoothies." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  component: () => (<Page title="FAQs">{[["How do I make a Forma smoothie?","Add the frozen stars to a blender with water or milk, blend, and go."],["What is the difference between PRE and POST?","PRE is lighter for energy and hydration before a workout. POST is richer, with 25 g whey isolate protein for recovery."],["Do PRE flavors differ in strength?","No. Both PRE flavors share one formula — choose by taste."]].map(([q,a]) => (<details key={q} className="group border-b border-border pb-5"><summary className="cursor-pointer py-2 text-lg font-semibold marker:text-muted-foreground">{q}</summary><p className="pt-3 text-base text-muted-foreground">{a}</p></details>))}</Page>),
+  component: () => <main className="section-shell faq-page"><p className="eyebrow">SUPPORT &amp; DETAILS</p><h1 className="section-title max-w-3xl">FREQUENTLY ASKED QUESTIONS</h1><p className="mb-12 mt-6 text-lg text-muted-foreground">Everything you need to know about prepping, storing, and training with FORMA.</p><div>{faqs.map(({ question, answer }) => <details key={question} className="faq-item group"><summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-lg font-semibold"><span>{question}</span><Plus className="h-5 w-5 shrink-0 group-open:hidden" /><Minus className="hidden h-5 w-5 shrink-0 group-open:block" /></summary><div className="faq-answer"><p className="max-w-3xl pb-6 leading-relaxed text-muted-foreground">{answer}</p></div></details>)}</div></main>,
 });

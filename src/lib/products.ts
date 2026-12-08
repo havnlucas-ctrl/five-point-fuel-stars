@@ -1,7 +1,7 @@
-import greenImg from "@/assets/forma-green-power.png.asset.json";
-import berryImg from "@/assets/forma-berry-boost.png.asset.json";
-import goldImg from "@/assets/forma-golden-recovery.png.asset.json";
-import cocoaImg from "@/assets/forma-chocolate-repair.png.asset.json";
+import greenImg from "@/assets/forma-green-power-pouch-clean.png.asset.json";
+import berryImg from "@/assets/forma-berry-boost-pouch-clean.png.asset.json";
+import goldImg from "@/assets/forma-golden-recovery-pouch-clean.png.asset.json";
+import cocoaImg from "@/assets/forma-chocolate-repair-pouch-clean.png.asset.json";
 
 const PRE_FX = ["Caffeine", "Beta-alanine", "Sodium + potassium electrolytes", "Citrulline", "Real-fruit carbohydrates", "L-theanine"];
 const POST_FX = ["25 g whey isolate protein", "Organic-fruit fiber", "Sodium + potassium electrolytes", "Magnesium"];

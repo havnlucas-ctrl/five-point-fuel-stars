@@ -3,7 +3,8 @@ import { ShoppingBag, User, Menu, X, ChevronDown, ArrowUpRight } from "lucide-re
 import { useState, useEffect } from "react";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/forma-logo.png.asset.json";
+import logo from "@/assets/forma-teal-logo.png.asset.json";
+import { Announcement } from "@/components/Announcement";
 
 const storyLinks = [{ label: "About", to: "/about" }, { label: "The Team", to: "/team" }, { label: "Newsletter", to: "/newsletter" }, { label: "Fundraising", to: "/fundraising" }, { label: "Donations", to: "/donations" }] as const;
 const nav = [{ label: "Home", to: "/" }, { label: "Our Products", to: "/products" }, { label: "How It Works", to: "/how-it-works" }] as const;
@@ -13,7 +14,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: s => s.location.pathname });
   useEffect(() => { setOpen(false); }, [path]);
-  return <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+  return <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md"><Announcement />
     <div className="site-container flex h-20 items-center justify-between gap-4">
       <Link to="/" aria-label="Forma home"><img src={logo.url} alt="Forma" width={364} height={94} className="h-9 w-auto md:h-10" /></Link>
       <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">

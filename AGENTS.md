@@ -33,3 +33,6 @@ use the editor.
 - Keep product data in `src/lib/products.ts` and reuse `Lineup` for home, products, and shop so flavor information and shopping behavior stay consistent.
 - Shared header and footer belong in the root layout; content pages use shared editorial layout tokens to maintain consistent presentation.
 - Use CSS motion and IntersectionObserver for presentation effects, with reduced-motion support, to avoid heavy animation dependencies.
+- Keep the shared announcement in SiteHeader and flavor-stage styling in global semantic tokens so branding applies across every route and catalog view.
+- Reuse StarExplorer for home and About; its clipped SVG segments share equal center-to-arm hit areas for pointer and keyboard access.
+- Keep supplied preparation and storage values in the shared FAQ module and test numeric rules independently of presentation.
