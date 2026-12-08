@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import logo from "@/assets/forma-teal-logo.png.asset.json";
 import { Announcement } from "@/components/Announcement";
 
-const storyLinks = [{ label: "About", to: "/about" }, { label: "The Team", to: "/team" }, { label: "Newsletter", to: "/newsletter" }, { label: "Fundraising", to: "/fundraising" }, { label: "Donations", to: "/donations" }] as const;
-const nav = [{ label: "Home", to: "/" }, { label: "Our Products", to: "/products" }, { label: "How It Works", to: "/how-it-works" }] as const;
+const storyLinks = [{ label: "About", to: "/about" }, { label: "The Team", to: "/team" }, { label: "Newsletter", to: "/newsletter" }, { label: "Donations", to: "/donations" }] as const;
+const nav = [{ label: "Home", to: "/" }, { label: "Our Products", to: "/products" }, { label: "How It Works", to: "/how-it-works" }, { label: "Pricing", to: "/pricing" }] as const;
 const productLinks = [{ label: "All Products", type: undefined }, { label: "PRE Workout", type: "PRE" }, { label: "POST Workout", type: "POST" }] as const;
 export function SiteHeader() {
   const { count } = useCart();

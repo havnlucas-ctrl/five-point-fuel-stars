@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Lineup } from "@/components/Lineup";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Reveal } from "@/components/Reveal";
-import { SmoothieBlender } from "@/components/SmoothieBlender";
 import { ProductShowcase } from "@/components/ProductShowcase";
 import { StarExplorer } from "@/components/StarExplorer";
 import { ComboCards } from "@/components/ComboCards";
@@ -43,7 +42,6 @@ function Index() {
     <div className="border-y border-border bg-background"><div className="site-container grid grid-cols-2 gap-y-5 py-6 text-xs font-semibold sm:grid-cols-4">{["Real fruits + vegetables", "Functional nutrition", "PRE fuel + POST recovery", "Just add liquid & blend"].map(text => <div key={text} className="flex items-center justify-center gap-2"><Star className="h-3 w-3 text-muted-foreground" />{text}</div>)}</div></div>
     <Reveal><Lineup /></Reveal>
     <ProductShowcase />
-    <SmoothieBlender />
     <Reveal><ComboCards /></Reveal>
     <HowItWorks />
     <section className="section-shell grid items-center gap-12 lg:grid-cols-2">

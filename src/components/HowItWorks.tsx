@@ -3,7 +3,7 @@ import { Reveal } from "@/components/Reveal";
 
 const steps = [
   { icon: Snowflake, title: "Pick your stars.", description: "Choose PRE for fuel before or POST for recovery after. Keep your smoothie stars frozen." },
-  { icon: Droplets, title: "Add your liquid.", description: "Drop your frozen stars into a blender with water or milk. No produce to prep. No powders to measure." },
+  { icon: Droplets, title: "Add your liquid.", description: "Drop your frozen stars into a blender with fruit juice, milk or water. No produce to prep. No powders to measure." },
   { icon: Blend, title: "Blend. Take shape.", description: "Blend until smooth and go. Real ingredients and functional nutrition, already blended throughout." },
 ];
 export function HowItWorks() {

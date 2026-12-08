@@ -19,6 +19,7 @@ import { Route as FundraisingRouteImport } from './routes/fundraising'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TeamRouteImport } from './routes/team'
@@ -76,6 +77,11 @@ const NewsletterRoute = NewsletterRouteImport.update({
   path: '/newsletter',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReturnsRoute = ReturnsRouteImport.update({
   id: '/returns',
   path: '/returns',
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
+  '/pricing': typeof PricingRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/team': typeof TeamRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
+  '/pricing': typeof PricingRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/team': typeof TeamRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
+  '/pricing': typeof PricingRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/team': typeof TeamRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/login'
     | '/newsletter'
+    | '/pricing'
     | '/returns'
     | '/shop'
     | '/team'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/login'
     | '/newsletter'
+    | '/pricing'
     | '/returns'
     | '/shop'
     | '/team'
@@ -211,6 +222,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/login'
     | '/newsletter'
+    | '/pricing'
     | '/returns'
     | '/shop'
     | '/team'
@@ -230,6 +242,7 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   LoginRoute: typeof LoginRoute
   NewsletterRoute: typeof NewsletterRoute
+  PricingRoute: typeof PricingRoute
   ReturnsRoute: typeof ReturnsRoute
   ShopRoute: typeof ShopRoute
   TeamRoute: typeof TeamRoute
@@ -310,6 +323,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsletterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/returns': {
       id: '/returns'
       path: '/returns'
@@ -366,6 +386,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   LoginRoute: LoginRoute,
   NewsletterRoute: NewsletterRoute,
+  PricingRoute: PricingRoute,
   ReturnsRoute: ReturnsRoute,
   ShopRoute: ShopRoute,
   TeamRoute: TeamRoute,

@@ -15,7 +15,7 @@ export function Lineup({ initialType = "PRE" }: { initialType?: "PRE" | "POST" }
   const flavor = flavors.find(f => f.name === selected) ?? flavors[0];
   if (!flavor) return null;
   return (
-    <section id="lineup" className="section-shell scroll-mt-24">
+    <section id="lineup" data-flavor={flavor.color.split(" ")[0]!.replace("bg-", "")} className="flavor-band scroll-mt-24"><div className="section-shell relative">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
         <div><p className="eyebrow">Real ingredients. Purposeful nutrition.</p><h2 className="section-title">Find your Forma.</h2></div>
         <div role="tablist" aria-label="Workout moment" className="flex rounded-lg bg-muted p-1.5">
@@ -44,6 +44,6 @@ export function Lineup({ initialType = "PRE" }: { initialType?: "PRE" | "POST" }
         </div>
       </div>
       <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">One frozen format. Your choice of fuel or recovery.<ArrowRight className="h-4 w-4" /></p>
-    </section>
+    </div></section>
   );
 }

@@ -36,3 +36,6 @@ use the editor.
 - Keep the shared announcement in SiteHeader and flavor-stage styling in global semantic tokens so branding applies across every route and catalog view.
 - Reuse StarExplorer for home and About; its clipped SVG segments share equal center-to-arm hit areas for pointer and keyboard access.
 - Keep supplied preparation and storage values in the shared FAQ module and test numeric rules independently of presentation.
+
+- Team roster lives in `src/lib/team.ts` with a count test so every member appears exactly once.
+- Removed routes (e.g. /fundraising) stay as redirects so old links keep working; renamed product slugs resolve via `legacySlugs` so saved carts survive.

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/products/$slug")({
 });
 
 function OptionCard({ o, selected, onSelect }: { o: PurchaseOption; selected: boolean; onSelect: () => void }) {
-  return <button type="button" role="radio" aria-checked={selected} onClick={onSelect} className={`option-card ${selected ? "is-selected" : ""} ${o.kind === "subscription" ? "is-plan" : ""}`}>
+  return <button type="button" role="radio" aria-checked={selected} onClick={onSelect} className={`option-card ${selected ? "is-selected" : ""} ${o.kind === "plan" ? "is-plan" : ""}`}>
     <span className="flex items-center justify-between gap-3"><span className="font-display text-lg">{o.label}</span><span className="option-dot">{selected && <Check className="h-3.5 w-3.5" />}</span></span>
     <span className="text-sm text-muted-foreground">{o.detail}</span>
     <span className="mt-3 font-display text-2xl">{formatPrice(o.price)}</span>
@@ -33,7 +33,7 @@ function ProductPage() {
   const { add } = useCart();
   const option = product.options.find(o => o.id === optId) ?? product.options[0]!;
   const oneTime = product.options.filter(o => o.kind === "one-time");
-  const plans = product.options.filter(o => o.kind === "subscription");
+  const plans = product.options.filter(o => o.kind === "plan");
   const stage = flavor ? flavor.color.split(" ")[0] : "bg-green";
   const others = [...lineup.map(l => ({ slug: l.slug, name: l.name })), ...combos.map(c => ({ slug: c.slug, name: c.name }))].filter(p => p.slug !== product.slug);
   return <main key={product.slug} className="pdp-enter">
@@ -55,8 +55,8 @@ function ProductPage() {
 
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest">{plans.length ? "One-time purchase" : "Choose your pack"}</p>
         <div role="radiogroup" aria-label="One-time purchase" className="mb-8 grid gap-3 sm:grid-cols-2">{oneTime.map(o => <OptionCard key={o.id} o={o} selected={o.id === optId} onSelect={() => setOptId(o.id)} />)}</div>
-        {plans.length > 0 && <><p className="mb-3 text-xs font-semibold uppercase tracking-widest">Subscription plans</p>
-          <div role="radiogroup" aria-label="Subscription plans" className="mb-8 grid gap-3 sm:grid-cols-2">{plans.map(o => <OptionCard key={o.id} o={o} selected={o.id === optId} onSelect={() => setOptId(o.id)} />)}</div></>}
+        {plans.length > 0 && <><p className="mb-3 text-xs font-semibold uppercase tracking-widest">Longer-term plans</p>
+          <div role="radiogroup" aria-label="Longer-term plans" className="mb-8 grid gap-3 sm:grid-cols-2">{plans.map(o => <OptionCard key={o.id} o={o} selected={o.id === optId} onSelect={() => setOptId(o.id)} />)}</div></>}
 
         <div className="mb-8 flex flex-wrap items-center gap-3">
           <div className="flex items-center rounded-md border border-border"><Button variant="ghost" size="icon" aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))}><Minus /></Button><span className="w-10 text-center tabular-nums" aria-label="Quantity">{qty}</span><Button variant="ghost" size="icon" aria-label="Increase quantity" onClick={() => setQty(qty + 1)}><Plus /></Button></div>
