@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Frontend architecture
+- Serve portable Forma logos and pouch images from repository files in `public/images` using `/images/` paths, not hosted asset pointers, so external hosts can serve them.
 - Keep product data in `src/lib/products.ts` and reuse `Lineup` for home, products, and shop so flavor information and shopping behavior stay consistent.
 - Shared header and footer belong in the root layout; content pages use shared editorial layout tokens to maintain consistent presentation.
 - Use CSS motion and IntersectionObserver for presentation effects, with reduced-motion support, to avoid heavy animation dependencies.

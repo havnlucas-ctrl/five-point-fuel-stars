@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
-import logo from "@/assets/forma-teal-logo.png.asset.json";
 
 const pillars = [
   { name: "Fuel", text: "Providing useful nutritional fuel.", color: "fuel" },
@@ -52,7 +51,7 @@ export function StarExplorer() {
       <path d={starPath} fill={`url(#${id}-shine)`} className="pointer-events-none" />
       <path d={starPath} className="star-outline pointer-events-none" strokeWidth={1}/>
       <circle cx={100} cy={100} r={27} className="star-center pointer-events-none"/>
-      <image href={logo.url} x={78} y={94.3} width={44} height={11.4} className="pointer-events-none" aria-label="Forma logo" />
+      <image href="/images/forma-teal-logo.png" x={78} y={94.3} width={44} height={11.4} className="pointer-events-none" aria-label="Forma logo" />
       {outer.map(([x, y], i) => <text key={i} x={x} y={y + (y < 100 ? -17 : 25)} textAnchor="middle" className={cn("star-label", active === i && "is-active")}>{pillars[i]?.name}</text>)}
     </svg>
     <div id={`${id}-description`} className={cn("star-description", `star-${p.color}`)} aria-live="polite"><div key={p.name} className="reveal-in"><p className="eyebrow">THE FIVE POINTS OF FORMA · 0{active + 1}</p><div className="star-connector mb-7" aria-hidden="true"/><h3 className="mb-5 font-display text-4xl">{p.name}</h3><p className="max-w-sm text-xl leading-relaxed text-muted-foreground">{p.text}</p></div><p className="mt-10 text-xs font-semibold text-muted-foreground">FUEL / PERFORMANCE / RECOVERY / VITALITY / EASE</p></div>

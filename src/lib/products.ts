@@ -1,7 +1,7 @@
-import greenImg from "@/assets/forma-green-power-pouch-clean.png.asset.json";
-import berryImg from "@/assets/forma-berry-boost-pouch-clean.png.asset.json";
-import goldImg from "@/assets/forma-golden-recovery-pouch-clean.png.asset.json";
-import cocoaImg from "@/assets/forma-chocolate-repair-pouch-clean.png.asset.json";
+const greenImg = "/images/forma-green-power-pouch-clean.png";
+const berryImg = "/images/forma-berry-boost-pouch-clean.png";
+const goldImg = "/images/forma-golden-recovery-pouch-clean.png";
+const cocoaImg = "/images/forma-chocolate-repair-pouch-clean.png";
 
 // Public ingredient highlights only. Working team recipes (amounts, TBD items, magnesium) stay off the site until confirmed.
 const PRE_FX = ["Caffeine", "L-citrulline", "Coconut water electrolytes", "Real-fruit carbohydrates"];
@@ -21,10 +21,10 @@ const comboOptions: PurchaseOption[] = [
 ];
 
 export const lineup = [
-  { slug: "green-power", name: "Green Power", img: greenImg.url, type: "PRE", color: "bg-green text-foreground", fruits: "Green Apple • Pineapple • Kiwi • Lime • Spinach", desc: "Crisp and refreshing, led by green apple, softened by pineapple sweetness, with kiwi for depth and a clean lime finish.", fx: PRE_FX, tags: "Energy • Hydration • Performance", options: packs(49.99, 99.99) },
-  { slug: "berry-boost", name: "Berry Boost", img: berryImg.url, type: "PRE", color: "bg-berry text-background", fruits: "Strawberry • Raspberry • Blueberry • Blackberry", desc: "Strawberry-forward and familiar. Raspberry brightens, blueberry deepens, blackberry bites. Same PRE system as Green Power — choose by flavor, not intensity.", fx: PRE_FX, tags: "Energy • Hydration • Performance", options: packs(49.99, 99.99) },
-  { slug: "golden-recovery", name: "Golden Recovery", img: goldImg.url, type: "POST", color: "bg-gold text-foreground", fruits: "Peach • Mango • Pineapple • Orange", desc: "Smooth and peach-forward, with mango for body, pineapple for brightness, orange for a fresh citrus finish, and a warm touch of turmeric.", fx: [...POST_FX, "Turmeric"], tags: "Protein • Replenishment • Recovery", options: packs(54.99, 109.99) },
-  { slug: "chocolate-strawberry", name: "Chocolate Strawberry", img: cocoaImg.url, type: "POST", color: "bg-cocoa text-background", fruits: "Cocoa • Strawberry", desc: "Rich cocoa meets sweet, ripe strawberry for a dessert-worthy recovery blend that still works as hard as you do.", fx: POST_FX, tags: "Protein • Replenishment • Recovery", options: packs(54.99, 109.99) },
+  { slug: "green-power", name: "Green Power", img: greenImg, type: "PRE", color: "bg-green text-foreground", fruits: "Green Apple • Pineapple • Kiwi • Lime • Spinach", desc: "Crisp and refreshing, led by green apple, softened by pineapple sweetness, with kiwi for depth and a clean lime finish.", fx: PRE_FX, tags: "Energy • Hydration • Performance", options: packs(49.99, 99.99) },
+  { slug: "berry-boost", name: "Berry Boost", img: berryImg, type: "PRE", color: "bg-berry text-background", fruits: "Strawberry • Raspberry • Blueberry • Blackberry", desc: "Strawberry-forward and familiar. Raspberry brightens, blueberry deepens, blackberry bites. Same PRE system as Green Power — choose by flavor, not intensity.", fx: PRE_FX, tags: "Energy • Hydration • Performance", options: packs(49.99, 99.99) },
+  { slug: "golden-recovery", name: "Golden Recovery", img: goldImg, type: "POST", color: "bg-gold text-foreground", fruits: "Peach • Mango • Pineapple • Orange", desc: "Smooth and peach-forward, with mango for body, pineapple for brightness, orange for a fresh citrus finish, and a warm touch of turmeric.", fx: [...POST_FX, "Turmeric"], tags: "Protein • Replenishment • Recovery", options: packs(54.99, 109.99) },
+  { slug: "chocolate-strawberry", name: "Chocolate Strawberry", img: cocoaImg, type: "POST", color: "bg-cocoa text-background", fruits: "Cocoa • Strawberry", desc: "Rich cocoa meets sweet, ripe strawberry for a dessert-worthy recovery blend that still works as hard as you do.", fx: POST_FX, tags: "Protein • Replenishment • Recovery", options: packs(54.99, 109.99) },
 ];
 
 export const combos = [
