@@ -1,4 +1,6 @@
 # Forma major update
+- [x] Store Forma hosted images in public/images, update references, and verify portable loading.
+- [x] Preserve colored home flavor/full-line backgrounds and make their text white (corrected request); replace product circles with floating stars, reduce the Forma definition, and enhance page scroll effects.
 - [x] Make dark blue section text white and verify across pages.
 - [x] Remove home star/routine sections and About no-prep band; preserve dedicated-page displays.
 - [x] Blender moved to How It Works and rebuilt (Fruit Juice, Milk, Water).

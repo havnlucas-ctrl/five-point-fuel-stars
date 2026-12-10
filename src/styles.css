@@ -86,6 +86,7 @@
 :root {
   --radius: 0.5rem;
   --background: oklch(0.971734 0.023076 75.8631);
+  --surface-white: oklch(1 0 0);
   --foreground: oklch(0.324009 0.043016 219.7898);
   --primary: oklch(0.324009 0.043016 219.7898);
   --primary-foreground: oklch(1 0 0);
@@ -558,3 +559,52 @@ body { background: var(--background); }
 .hero-star { display: none; }
 .routine, .tiers-band, .team-band { background: var(--background); }
 @media (max-width: 639px) { .forma-hero { background: var(--muted); } .forma-hero .hero-photo { top: auto; bottom: 0; height: 45%; object-position: right center; } }
+
+/* Preserve colored homepage surfaces and make their typography white. */
+.home-page .definition-block .section-shell { padding-block: 2.5rem; }
+.home-page .definition-word { font-size: 3rem; line-height: 1.1; }
+.home-page .definition-phon { font-size: 1.25rem; }
+.home-page .definition-meaning { font-size: 1.5rem; }
+.home-page .definition-block, .home-page .definition-word, .home-page .definition-meaning em,
+.home-page .moment-card, .home-page .showcase, .home-page .showcase .eyebrow,
+.home-page .showcase .section-title { color: var(--surface-white); }
+.home-page .showcase .section-title { background-image: none; }
+.home-page .showcase .eyebrow { opacity: 1; }
+.home-page .flavor-band[data-flavor] { --band-fg: var(--surface-white); --muted-foreground: var(--surface-white); }
+.home-page .flavor-band[data-flavor] .eyebrow,
+.home-page .flavor-band[data-flavor] .section-title { color: var(--surface-white); background-image: none; }
+.home-page .flavor-band[data-flavor] .product-stage,
+.home-page .flavor-art { --stage-foreground: var(--surface-white); }
+.home-page .flavor-band [role="tab"], .home-page .flavor-band button { color: var(--surface-white); }
+.home-page .flavor-band [role="tab"][aria-selected="true"],
+.home-page .flavor-band button[aria-pressed="true"] { background: var(--band-base); color: var(--surface-white); }
+
+/* A floating five-point star replaces circular and stripe product backdrops. */
+.product-stage::before, .flavor-art::before {
+  content: ""; position: absolute; width: 78%; height: auto; aspect-ratio: 1; left: 11%; top: 11%;
+  background: color-mix(in oklab, var(--stage-highlight) 24%, transparent);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 93%, 50% 71%, 21% 93%, 32% 57%, 2% 35%, 39% 35%);
+  border: 0; pointer-events: none; z-index: 0; animation: product-star-float 8s ease-in-out infinite;
+}
+.product-stage::after { display: none; }
+.flavor-band .product-stage { background-image: none; }
+.flavor-band::before { border-radius: 0; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 93%, 50% 71%, 21% 93%, 32% 57%, 2% 35%, 39% 35%); border: 0; animation: product-star-float 12s ease-in-out infinite; }
+.flavor-art > * { position: relative; z-index: 1; }
+@keyframes product-star-float {
+  0%, 100% { transform: translateY(8px) rotate(-12deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+/* Lightweight page-wide scroll reveals and reading progress. */
+.scroll-entry { opacity: .35; translate: 0 20px; transition: opacity .7s ease, translate .8s cubic-bezier(.2,.8,.2,1); }
+.scroll-entry.scroll-arrived { opacity: 1; translate: 0 0; }
+.page-scroll-progress { position: fixed; bottom: 0; inset-inline: 0; height: 4px; z-index: 60; pointer-events: none; }
+.page-scroll-progress span { display: block; height: 100%; background: var(--gradient-button); transform-origin: left; transform: scaleX(var(--page-progress, 0)); }
+@media (max-width: 639px) {
+  .home-page .definition-word { font-size: 2.5rem; }
+  .home-page .definition-block .section-shell { padding-block: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-stage::before, .flavor-art::before, .flavor-band::before { animation: none; transform: rotate(-8deg); }
+  .scroll-entry { opacity: 1; translate: none; transition: none; }
+}

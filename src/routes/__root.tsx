@@ -15,6 +15,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageWipe } from "@/components/PageWipe";
+import { PageScrollEffects } from "@/components/PageScrollEffects";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -131,6 +132,7 @@ function RootComponent() {
         <Outlet />
         <SiteFooter />
         <PageWipe />
+        <PageScrollEffects />
         <Toaster />
       </CartProvider>
     </QueryClientProvider>

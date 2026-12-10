@@ -33,7 +33,7 @@ function Index() {
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
   }, []);
-  return <main>
+  return <main className="home-page">
     <section className="forma-hero relative isolate overflow-hidden">
       <img src={hero} alt="Green, berry, golden and chocolate frozen Forma smoothie stars with real fruit" width={1920} height={1088} fetchPriority="high" className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover" />
       {[["8%","62%",34],["40%","18%",22],["52%","80%",18]].map(([l,t,sz]) => <Star key={String(l)} className="hero-star fill-current" style={{ left: String(l), top: String(t), width: Number(sz), height: Number(sz) }} aria-hidden="true" />)}

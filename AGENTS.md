@@ -42,3 +42,5 @@ use the editor.
 - Team roster lives in `src/lib/team.ts` with a count test so every member appears exactly once.
 - Removed routes (e.g. /fundraising) stay as redirects so old links keep working; renamed product slugs resolve via `legacySlugs` so saved carts survive.
 - Global bold-brand styles (gradient headings, btn-pop buttons, on-dark sections, page wipe) live in the 'Bold brand layer' of src/styles.css and PageWipe in __root so every route shares them.
+- Scope home colored-surface typography with `.home-page`; keep shared Lineup behavior intact and use CSS star silhouettes for product backdrops.
+- Mount PageScrollEffects in the root for shared reading progress and IntersectionObserver reveals; respect reduced motion and avoid transforming sticky layouts or controls.
