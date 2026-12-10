@@ -30,7 +30,7 @@ export function Lineup({ initialType = "PRE" }: { initialType?: "PRE" | "POST" }
         <div className={`product-stage ${flavor.color.split(" ")[0]}`}>
           <span className="absolute left-6 top-6 text-xs font-semibold uppercase tracking-widest text-stage-foreground">Frozen. Blended. Ready.</span>
           <span className="product-watermark text-stage-foreground" aria-hidden="true">{type}</span>
-          <PouringPouch key={flavor.name} src={flavor.img} alt={`${flavor.name} ${type.toLowerCase()}-workout package, ingredients and smoothie stars`} className="product-image" />
+          <PouringPouch key={flavor.name} src={flavor.img} alt={`${flavor.name} ${type.toLowerCase()}-workout package, ingredients and smoothie stars`} className="product-image" pour />
         </div>
         <div key={flavor.name} className="flavor-details flex flex-col justify-center py-2">
           <p className="eyebrow">{type === "PRE" ? "Fuel before. Go further." : "Recover after. Come back stronger."}</p>

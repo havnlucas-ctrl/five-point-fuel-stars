@@ -1,3 +1,4 @@
+import { pouchStars } from "@/lib/pouch-stars";
 import { useEffect, useRef, useState } from "react";
 import { Check, Plus, RotateCcw, Power } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,6 @@ export const liquids = [
   { id: "water", name: "Water", note: "Clean and refreshing", swatch: "liquid-water" },
 ] as const;
 type Stage = "idle" | "blending" | "done";
-const STAR = "M0,-22 L6.5,-7 L21,-6.8 L10,3.5 L13.3,18.5 L0,10.5 L-13.3,18.5 L-10,3.5 L-21,-6.8 L-6.5,-7 Z";
 const starSpots = [{ x: 86, y: 232, r: -14 }, { x: 128, y: 238, r: 18 }, { x: 108, y: 206, r: 4 }];
 
 export function BlenderStudio() {
@@ -63,7 +63,7 @@ export function BlenderStudio() {
                 <rect x="30" y="30" width="160" height="260" fill="url(#glass)" />
                 <g className={cn("blender-liquid", stage !== "idle" && "is-hidden")} key={liquid}><path className="liquid-wave" d="M0 190 Q30 182 60 190 T120 190 T180 190 T240 190 T300 190 V300 H0 Z" fill="url(#liquid-fill)" /><rect x="0" y="196" width="220" height="4" className="liquid-shine" /></g>
                 <g className={cn("blender-smoothie", stage === "idle" && "is-hidden")}><path className="smoothie-wave" d="M0 92 Q30 84 60 92 T120 92 T180 92 T240 92 T300 92 V300 H0 Z" fill="url(#smoothie-fill)" />{stage === "done" && <g className="bubbles">{[[78, 130, 3], [132, 160, 2.2], [104, 210, 2.6], [146, 236, 1.8], [90, 248, 2]].map(([x, y, r]) => <circle key={`${x}${y}`} cx={x} cy={y} r={r} />)}</g>}</g>
-                {stage === "idle" && <g key={slug}>{starSpots.map((s, i) => <path key={i} d={STAR} transform={`translate(${s.x} ${s.y}) rotate(${s.r})`} className="blender-star" style={{ animationDelay: `${i * 120}ms` }} strokeLinejoin="round" />)}</g>}
+                {stage === "idle" && <g key={slug}>{starSpots.map((s, i) => <g key={i} transform={`translate(${s.x} ${s.y}) rotate(${s.r})`}><image href={pouchStars[slug]} data-blender-star={pouchStars[slug]} x={-24} y={-24} width={48} height={48} className="blender-star" style={{ animationDelay: `${i * 120}ms` }} /></g>)}</g>}
                 {stage === "blending" && <g className="vortex"><ellipse cx="110" cy="190" rx="46" ry="10" /><ellipse cx="110" cy="220" rx="30" ry="7" /></g>}
                 <rect x="52" y="40" width="10" height="230" rx="5" className="glass-glint" />
               </g>

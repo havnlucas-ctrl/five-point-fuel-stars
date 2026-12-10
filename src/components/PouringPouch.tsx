@@ -1,10 +1,11 @@
 import { useId, useState, type CSSProperties } from "react";
 import { starForPouch } from "@/lib/pouch-stars";
 
-export function PouringPouch({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+export function PouringPouch({ src, alt, className = "", pour = false }: { src: string; alt: string; className?: string; pour?: boolean }) {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const star = starForPouch(src);
+  const star = pour ? starForPouch(src) : undefined;
+  if (!pour) return <svg viewBox="0 0 500 760" width={500} height={760} className={`pouring-pouch is-static ${className}`} role="img" aria-label={alt || "Forma smoothie pouch"}><image href={src} x={0} y={0} width={500} height={760} preserveAspectRatio="none" /></svg>;
   return <svg viewBox="0 0 500 760" width={500} height={760} className={`pouring-pouch ${open ? "is-pouring" : ""} ${className}`} role="img" aria-label={alt || "Forma smoothie pouch"} tabIndex={0}
     onPointerEnter={event => { if (event.pointerType === "mouse") setOpen(true); }} onPointerLeave={event => { if (event.pointerType === "mouse") setOpen(false); }}
     onFocus={() => setOpen(true)} onBlur={() => setOpen(false)} onPointerDown={event => { if (event.pointerType !== "mouse") setOpen(value => !value); }}
@@ -15,8 +16,8 @@ export function PouringPouch({ src, alt, className = "" }: { src: string; alt: s
     </defs>
     <g className="pouch-body"><image href={src} x={0} y={0} width={500} height={760} preserveAspectRatio="none" clipPath={`url(#${id}-body)`} /></g>
     <g className="pouch-strip"><image href={src} x={0} y={0} width={500} height={760} preserveAspectRatio="none" clipPath={`url(#${id}-strip)`} /></g>
-    {star && <g className="pouch-pour" aria-hidden="true">{Array.from({ length: 7 }, (_, index) => <g key={index} className="poured-star" style={{ "--star-delay": `${.25 + index * .14}s`, "--star-x": `${(index % 2 === 0 ? -1 : 1) * (115 + index * 22)}px`, "--star-y": `${300 + index % 3 * 110}px`, "--star-turn": `${(index % 2 === 0 ? -1 : 1) * (70 + index * 32)}deg` } as CSSProperties}>
-      <image href={star} data-poured-star={star} x={210} y={65} width={80} height={80} />
+    {star && <g className="pouch-pour" aria-hidden="true">{[{ x: 70, y: 150, r: -14 }, { x: 250, y: 90, r: 10 }, { x: 410, y: 170, r: 22 }].map((spot, index) => <g key={index} className="poured-star" style={{ "--star-delay": `${.2 + index * .15}s`, "--star-x": `${spot.x - 250}px`, "--star-y": `${spot.y + 150}px`, "--star-turn": `${spot.r}deg` } as CSSProperties}>
+      <image href={star} data-poured-star={star} x={170} y={-20} width={160} height={160} />
     </g>)}</g>}
   </svg>;
 }
