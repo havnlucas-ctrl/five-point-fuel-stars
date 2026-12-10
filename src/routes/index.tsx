@@ -8,7 +8,7 @@ import { ProductShowcase } from "@/components/ProductShowcase";
 import { StarExplorer } from "@/components/StarExplorer";
 import { ComboCards } from "@/components/ComboCards";
 import { useEffect, type MouseEvent } from "react";
-import heroAsset from "@/assets/forma-sprint-hero.jpg.asset.json";
+import hero from "@/assets/forma-performance-stars.jpg";
 import originalStars from "@/assets/hero-stars.jpg";
 
 export const Route = createFileRoute("/")({
@@ -37,7 +37,7 @@ function Index() {
   }, []);
   return <main>
     <section className="forma-hero relative isolate overflow-hidden">
-      <img src={heroAsset.url} alt="Sprinter driving out of the starting blocks with glowing Forma stars" width={1792} height={1008} fetchPriority="high" className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover" />
+      <img src={hero} alt="Green, berry, golden and chocolate frozen Forma smoothie stars with real fruit" width={1920} height={1088} fetchPriority="high" className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover" />
       {[["8%","62%",34],["40%","18%",22],["52%","80%",18]].map(([l,t,sz]) => <Star key={String(l)} className="hero-star fill-current" style={{ left: String(l), top: String(t), width: Number(sz), height: Number(sz) }} aria-hidden="true" />)}
       <div className="hero-copy site-container relative flex h-full flex-col justify-center py-14 md:py-20">
         <p className="eyebrow hero-enter mb-7 flex items-center gap-2"><Star className="h-3.5 w-3.5" />Frozen performance nutrition</p>

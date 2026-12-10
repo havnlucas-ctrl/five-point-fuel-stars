@@ -540,3 +540,15 @@ h1.font-display, .section-title, .grad-text {
 .star-section .star-description, .star-section .star-description h3 { color: var(--primary-foreground); }
 .star-section .star-description .eyebrow { color: var(--gold); }
 .team-band { background: linear-gradient(170deg, color-mix(in oklab, var(--orange) 16%, var(--background)), color-mix(in oklab, var(--energy) 12%, var(--background))); }
+/* Cream-first background (user request) */
+:root { --muted: color-mix(in oklab, var(--foreground) 4%, var(--background)); }
+body { background: var(--background); }
+.forma-hero { background: var(--background); color: var(--foreground); }
+.forma-hero::after { display: none; }
+.forma-hero .hero-photo { object-position: center; }
+.forma-hero .text-muted-foreground { color: var(--muted-foreground); }
+.forma-hero .eyebrow { color: var(--energy); }
+.forma-hero h1 { background-image: var(--gradient-heading-dark); }
+.hero-star { display: none; }
+.routine, .tiers-band, .team-band { background: var(--background); }
+@media (max-width: 639px) { .forma-hero { background: var(--muted); } .forma-hero .hero-photo { top: auto; bottom: 0; height: 45%; object-position: right center; } }
