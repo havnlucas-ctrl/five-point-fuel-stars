@@ -2,10 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Star, Zap, Dumbbell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Lineup } from "@/components/Lineup";
-import { HowItWorks } from "@/components/HowItWorks";
 import { Reveal } from "@/components/Reveal";
 import { ProductShowcase } from "@/components/ProductShowcase";
-import { StarExplorer } from "@/components/StarExplorer";
 import { ComboCards } from "@/components/ComboCards";
 import { useEffect, type MouseEvent } from "react";
 import hero from "@/assets/forma-performance-stars.jpg";
@@ -51,7 +49,6 @@ function Index() {
     <Reveal><Lineup /></Reveal>
     <ProductShowcase />
     <Reveal><ComboCards /></Reveal>
-    <HowItWorks />
     <section className="section-shell grid items-center gap-12 lg:grid-cols-2">
       <Reveal className="overflow-hidden rounded-lg"><img src={originalStars} alt="Forma green and berry frozen smoothie stars" width={1600} height={1008} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" /></Reveal>
       <Reveal><p className="eyebrow">Our company</p><h2 className="section-title mb-6">Good nutrition.<br />In great shape.</h2><p className="mb-4 leading-relaxed text-muted-foreground">Forma makes pre-blended frozen smoothie stars designed around the two sides of performance: <strong className="text-foreground">fuel before</strong> and <strong className="text-foreground">recovery after.</strong></p><p className="mb-6 leading-relaxed text-muted-foreground">Each five-point star combines real fruits and vegetables with functional nutrition blended throughout. Just add water or milk, blend, and go — no powders to measure, produce to prep, or separate supplement routine.</p><Button asChild variant="outline" className="h-11 gap-6"><Link to="/about">Our Story<ArrowUpRight /></Link></Button></Reveal>
@@ -61,6 +58,5 @@ function Index() {
         <Reveal><article className="moment-card moment-pre" onMouseMove={tilt} onMouseLeave={untilt}><span className="moment-big" aria-hidden="true">PRE</span><Zap className="mb-7 h-10 w-10" /><p className="mb-2 text-sm font-semibold uppercase tracking-widest">Before the workout</p><h3 className="mb-4 font-display text-4xl md:text-5xl">PRE. Go all in.</h3><p className="mb-6 max-w-md text-lg leading-relaxed">Lighter and refreshing. Both PRE flavors share one functional formula, so you choose on taste without sacrificing performance.</p><div>{["Energy", "Hydration", "Performance"].map(t => <span key={t} className="moment-chip">{t}</span>)}</div></article></Reveal>
         <Reveal><article className="moment-card moment-post" onMouseMove={tilt} onMouseLeave={untilt}><span className="moment-big" aria-hidden="true">POST</span><Dumbbell className="mb-7 h-10 w-10" /><p className="mb-2 text-sm font-semibold uppercase tracking-widest">After the workout</p><h3 className="mb-4 font-display text-4xl md:text-5xl">POST. Build back.</h3><p className="mb-6 max-w-md text-lg leading-relaxed">Richer and substantial, with whey protein, coconut water electrolytes and real-fruit carbohydrates to help you replenish.</p><div>{["Protein", "Replenishment", "Recovery"].map(t => <span key={t} className="moment-chip">{t}</span>)}</div></article></Reveal>
       </div></div></section>
-    <section className="star-section"><div className="section-shell"><Reveal><p className="eyebrow">The five points of Forma</p></Reveal><StarExplorer /></div></section>
   </main>;
 }

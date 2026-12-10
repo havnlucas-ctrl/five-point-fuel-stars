@@ -34,7 +34,8 @@ use the editor.
 - Shared header and footer belong in the root layout; content pages use shared editorial layout tokens to maintain consistent presentation.
 - Use CSS motion and IntersectionObserver for presentation effects, with reduced-motion support, to avoid heavy animation dependencies.
 - Keep the shared announcement in SiteHeader and flavor-stage styling in global semantic tokens so branding applies across every route and catalog view.
-- Reuse StarExplorer for home and About; its clipped SVG segments share equal center-to-arm hit areas for pointer and keyboard access.
+- Keep StarExplorer on About and HowItWorks on How It Works, not on home; shared sections retain their dedicated-page interactions without cluttering home.
+- StarExplorer's clipped SVG segments share equal center-to-arm hit areas for pointer and keyboard access.
 - Keep supplied preparation and storage values in the shared FAQ module and test numeric rules independently of presentation.
 
 - Team roster lives in `src/lib/team.ts` with a count test so every member appears exactly once.
