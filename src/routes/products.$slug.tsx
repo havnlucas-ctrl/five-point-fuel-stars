@@ -1,9 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Check, Minus, Plus, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Check, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { findProduct, formatPrice, lineup, combos, type PurchaseOption } from "@/lib/products";
-import { useCart } from "@/lib/cart";
+import { PurchaseButton } from "@/components/PurchaseButton";
 import { PouringPouch } from "@/components/PouringPouch";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -30,8 +30,6 @@ function ProductPage() {
   const flavor = lineup.find(f => f.slug === product.slug);
   const combo = combos.find(c => c.slug === product.slug);
   const [optId, setOptId] = useState(product.options[0]!.id);
-  const [qty, setQty] = useState(1);
-  const { add } = useCart();
   const option = product.options.find(o => o.id === optId) ?? product.options[0]!;
   const oneTime = product.options.filter(o => o.kind === "one-time");
   const plans = product.options.filter(o => o.kind === "plan");
@@ -60,8 +58,7 @@ function ProductPage() {
           <div role="radiogroup" aria-label="Longer-term plans" className="mb-8 grid gap-3 sm:grid-cols-2">{plans.map(o => <OptionCard key={o.id} o={o} selected={o.id === optId} onSelect={() => setOptId(o.id)} />)}</div></>}
 
         <div className="mb-8 flex flex-wrap items-center gap-3">
-          <div className="flex items-center rounded-md border border-border"><Button variant="ghost" size="icon" aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))}><Minus /></Button><span className="w-10 text-center tabular-nums" aria-label="Quantity">{qty}</span><Button variant="ghost" size="icon" aria-label="Increase quantity" onClick={() => setQty(qty + 1)}><Plus /></Button></div>
-          <Button size="lg" className="h-12 flex-1 justify-between px-6 sm:max-w-xs" onClick={() => { for (let i = 0; i < qty; i++) add(product.slug, option.id); }}><span>Add to cart · {formatPrice(option.price * qty)}</span><ShoppingBag /></Button>
+          <PurchaseButton slug={product.slug} optionId={option.id} size="lg" className="h-12 flex-1 justify-between px-6 sm:max-w-xs"><span>Add to cart · {formatPrice(option.price)}</span><ShoppingBag /></PurchaseButton>
         </div>
 
         {flavor && <div className="border-y border-border py-6"><p className="mb-3 text-xs font-semibold uppercase tracking-widest">Functional nutrition</p><ul className="grid gap-2 text-sm sm:grid-cols-2">{flavor.fx.map(x => <li key={x} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />{x}</li>)}</ul><p className="mt-5 text-sm font-semibold">{flavor.tags}</p></div>}

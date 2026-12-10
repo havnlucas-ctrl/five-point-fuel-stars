@@ -10,7 +10,6 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import { CartProvider } from "@/lib/cart";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -127,14 +126,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <CartProvider>
         <SiteHeader />
         <Outlet />
         <SiteFooter />
         <PageWipe />
         <PageScrollEffects />
         <Toaster />
-      </CartProvider>
     </QueryClientProvider>
   );
 }

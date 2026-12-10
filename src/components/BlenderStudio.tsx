@@ -1,9 +1,9 @@
 import { pouchStars } from "@/lib/pouch-stars";
 import { useEffect, useRef, useState } from "react";
-import { Check, Plus, RotateCcw, Power } from "lucide-react";
+import { Plus, RotateCcw, Power } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { lineup } from "@/lib/products";
-import { useCart } from "@/lib/cart";
+import { PurchaseButton } from "@/components/PurchaseButton";
 import { cn } from "@/lib/utils";
 
 export const liquids = [
@@ -18,9 +18,7 @@ export function BlenderStudio() {
   const [slug, setSlug] = useState<string>(lineup[0]!.slug);
   const [liquid, setLiquid] = useState<(typeof liquids)[number]["id"]>("juice");
   const [stage, setStage] = useState<Stage>("idle");
-  const [added, setAdded] = useState(false);
   const timer = useRef<number | undefined>(undefined);
-  const { add } = useCart();
   const flavor = lineup.find(f => f.slug === slug)!;
   const liq = liquids.find(l => l.id === liquid)!;
   const flavorKey = flavor.color.split(" ")[0]!.replace("bg-", "");
@@ -29,7 +27,7 @@ export function BlenderStudio() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setStage("blending"); timer.current = window.setTimeout(() => setStage("done"), reduce ? 300 : 2400);
   };
-  const reset = () => { window.clearTimeout(timer.current); setStage("idle"); setAdded(false); };
+  const reset = () => { window.clearTimeout(timer.current); setStage("idle"); };
   const locked = stage !== "idle";
 
   return <section className="blender-studio" data-liquid={liquid} data-flavor={flavorKey} aria-labelledby="blender-title">
@@ -87,7 +85,7 @@ export function BlenderStudio() {
             <h3 className="mb-3 mt-2 font-display text-3xl">{flavor.name}</h3>
             <p className="mb-4 text-sm font-semibold">{flavor.fruits}</p>
             <p className="mb-6 text-sm opacity-90">{flavor.tags}</p>
-            <Button variant="secondary" className="w-full justify-between" onClick={() => { add(flavor.slug, "10-pack"); setAdded(true); }}>{added ? <>Added to cart<Check /></> : <>Add {flavor.name} 10 Pack<Plus /></>}</Button>
+            <PurchaseButton slug={flavor.slug} optionId="10-pack" variant="secondary" className="w-full justify-between">Add {flavor.name} 10 Pack<Plus /></PurchaseButton>
           </div> : <ol className="space-y-4 text-sm text-muted-foreground"><li><strong className="text-foreground">{flavor.name}</strong> stars are in the jar.</li><li>Topped with <strong className="text-foreground">{liq.name.toLowerCase()}</strong>.</li><li>{stage === "blending" ? "Blending until smooth…" : "Hit Blend when you're ready."}</li></ol>}
         </div>
       </div>

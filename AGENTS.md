@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Frontend architecture
+- Resolve purchase destinations by exact product and option through `purchase-links`; use shared PurchaseButton and disable unmapped options rather than guessing checkout URLs. Keep `/cart` as a redirect to `/shop` for old links, with no internal cart state.
 - Serve portable Forma logos and pouch images from repository files in `public/images` using `/images/` paths, not hosted asset pointers, so external hosts can serve them.
 - Keep product data in `src/lib/products.ts` and reuse `Lineup` for home, products, and shop so flavor information and shopping behavior stay consistent.
 - Shared header and footer belong in the root layout; content pages use shared editorial layout tokens to maintain consistent presentation.

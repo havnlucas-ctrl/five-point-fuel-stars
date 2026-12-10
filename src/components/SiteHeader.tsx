@@ -1,7 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ShoppingBag, User, Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { User, Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { useState, useEffect } from "react";
-import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import { Announcement } from "@/components/Announcement";
 
@@ -9,7 +8,6 @@ const storyLinks = [{ label: "About", to: "/about" }, { label: "The Team", to: "
 const nav = [{ label: "Home", to: "/" }, { label: "Our Products", to: "/products" }, { label: "How It Works", to: "/how-it-works" }, { label: "Pricing", to: "/pricing" }] as const;
 const productLinks = [{ label: "All Products", type: undefined }, { label: "PRE Workout", type: "PRE" }, { label: "POST Workout", type: "POST" }] as const;
 export function SiteHeader() {
-  const { count } = useCart();
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: s => s.location.pathname });
   useEffect(() => { setOpen(false); }, [path]);
@@ -23,7 +21,6 @@ export function SiteHeader() {
       </nav>
       <div className="flex items-center gap-1.5 md:gap-3">
         <Button asChild variant="ghost" size="icon" title="Login"><Link to="/login" aria-label="Login"><User strokeWidth={1.5} /></Link></Button>
-        <Button asChild variant="ghost" size="icon" className="relative" title="Cart"><Link to="/cart" aria-label={`Cart${count ? `, ${count} items` : ""}`}><ShoppingBag strokeWidth={1.5} />{count > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] text-primary-foreground">{count}</span>}</Link></Button>
         <Button asChild className="hidden h-10 px-5 sm:inline-flex"><Link to="/shop">Shop<ArrowUpRight /></Link></Button>
         <Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="lg:hidden">{open ? <X /> : <Menu />}</Button>
       </div>

@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, Plus, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Plus, Star } from "lucide-react";
 import { combos, findProduct, formatPrice, lineup, type PurchaseOption } from "@/lib/products";
-import { useCart } from "@/lib/cart";
+import { PurchaseButton } from "@/components/PurchaseButton";
 import { cn } from "@/lib/utils";
 import { PouringPouch } from "@/components/PouringPouch";
 
@@ -18,8 +17,6 @@ export const Route = createFileRoute("/pricing")({
 
 function BuyCard({ slug, name, desc, images, options, flavorClass, extra }: { slug: string; name: string; desc: string; images: string[]; options: PurchaseOption[]; flavorClass?: string | undefined; extra?: string | undefined }) {
   const [optId, setOptId] = useState(options[0]!.id);
-  const [added, setAdded] = useState(false);
-  const { add } = useCart();
   const opt = options.find(o => o.id === optId) ?? options[0]!;
   return <article className="price-card">
     <Link to="/products/$slug" params={{ slug }} className={cn("price-card-art", flavorClass)} aria-label={`View ${name}`}>{images.map((src, i) => <PouringPouch key={src} src={src} alt={`${name} package`} className={cn("h-44 w-auto object-contain", images.length > 1 && (i === 0 ? "-mr-8 -rotate-6" : "-ml-8 rotate-6"))} />)}</Link>
@@ -27,8 +24,8 @@ function BuyCard({ slug, name, desc, images, options, flavorClass, extra }: { sl
       <h3 className="font-display text-2xl">{name}</h3>
       {extra && <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{extra}</p>}
       <p className="mb-5 mt-3 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-      <div role="radiogroup" aria-label={`${name} size`} className="mb-5 grid grid-cols-2 gap-2">{options.map(o => <button key={o.id} type="button" role="radio" aria-checked={o.id === optId} onClick={() => { setOptId(o.id); setAdded(false); }} className={cn("blender-choice text-left", o.id === optId && "is-selected")}><span className="block text-sm font-semibold">{o.label}</span><span className="block text-xs text-muted-foreground">{o.detail}</span></button>)}</div>
-      <div className="mt-auto flex items-center justify-between gap-4"><p className="font-display text-3xl" aria-live="polite">{formatPrice(opt.price)}</p><Button onClick={() => { add(slug, opt.id); setAdded(true); }} className="gap-2">{added ? <>Added<Check /></> : <>Add to cart<Plus /></>}</Button></div>
+      <div role="radiogroup" aria-label={`${name} size`} className="mb-5 grid grid-cols-2 gap-2">{options.map(o => <button key={o.id} type="button" role="radio" aria-checked={o.id === optId} onClick={() => { setOptId(o.id); }} className={cn("blender-choice text-left", o.id === optId && "is-selected")}><span className="block text-sm font-semibold">{o.label}</span><span className="block text-xs text-muted-foreground">{o.detail}</span></button>)}</div>
+      <div className="mt-auto flex items-center justify-between gap-4"><p className="font-display text-3xl" aria-live="polite">{formatPrice(opt.price)}</p><PurchaseButton slug={slug} optionId={opt.id} className="gap-2">Add to cart<Plus /></PurchaseButton></div>
     </div>
   </article>;
 }
@@ -50,12 +47,10 @@ function PricingPage() {
 }
 
 function PlanCard({ slug, combo, pair, o }: { slug: string; combo: string; pair: string; o: PurchaseOption }) {
-  const [added, setAdded] = useState(false);
-  const { add } = useCart();
   const stars = o.detail.replace(/\D/g, "");
   return <article className="plan-card">
     <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-widest opacity-80">{o.label}</p><h3 className="mt-2 font-display text-2xl">{combo}</h3><p className="mt-1 text-sm opacity-80">{pair}</p></div><Star className="h-6 w-6 shrink-0" /></div>
     <p className="my-6"><span className="font-display text-6xl">{stars}</span> <span className="text-sm font-semibold uppercase tracking-widest">stars included</span></p>
-    <div className="flex items-center justify-between gap-4"><p className="font-display text-3xl">{formatPrice(o.price)}</p><Button variant="secondary" onClick={() => { add(slug, o.id); setAdded(true); }} className="gap-2">{added ? <>Added<Check /></> : <>Add to cart<Plus /></>}</Button></div>
+    <div className="flex items-center justify-between gap-4"><p className="font-display text-3xl">{formatPrice(o.price)}</p><PurchaseButton slug={slug} optionId={o.id} variant="secondary" className="gap-2">Add to cart<Plus /></PurchaseButton></div>
   </article>;
 }
