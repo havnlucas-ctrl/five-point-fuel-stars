@@ -44,3 +44,4 @@ use the editor.
 - Global bold-brand styles (gradient headings, btn-pop buttons, on-dark sections, page wipe) live in the 'Bold brand layer' of src/styles.css and PageWipe in __root so every route shares them.
 - Scope home colored-surface typography with `.home-page`; keep shared Lineup behavior intact and use CSS star silhouettes for product backdrops.
 - Mount PageScrollEffects in the root for shared reading progress and IntersectionObserver reveals; respect reduced motion and avoid transforming sticky layouts or controls.
+- Use PouringPouch for promotional pouch images; pair poured stars through pouch-stars with no fallback flavor, SVG tear clips, and reduced-motion-safe hover/focus/touch states.

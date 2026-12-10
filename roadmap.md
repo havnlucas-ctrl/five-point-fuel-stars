@@ -1,4 +1,5 @@
 # Forma major update
+- [x] Animate pouch tearing and pouring with each flavor’s uploaded star, verify hover/touch and matching.
 - [x] Store Forma hosted images in public/images, update references, and verify portable loading.
 - [x] Preserve colored home flavor/full-line backgrounds and make their text white (corrected request); replace product circles with floating stars, reduce the Forma definition, and enhance page scroll effects.
 - [x] Make dark blue section text white and verify across pages.

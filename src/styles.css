@@ -600,6 +600,21 @@ body { background: var(--background); }
 .scroll-entry.scroll-arrived { opacity: 1; translate: 0 0; }
 .page-scroll-progress { position: fixed; bottom: 0; inset-inline: 0; height: 4px; z-index: 60; pointer-events: none; }
 .page-scroll-progress span { display: block; height: 100%; background: var(--gradient-button); transform-origin: left; transform: scaleX(var(--page-progress, 0)); }
+.pouring-pouch { overflow: visible; isolation: isolate; outline: none; cursor: pointer; touch-action: manipulation; }
+.pouring-pouch:focus-visible { outline: 2px solid var(--ring); outline-offset: 6px; border-radius: 8px; }
+.pouch-body, .pouch-strip { transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s; transform-origin: 250px 400px; }
+.pouch-strip { transform-origin: 440px 100px; }
+.is-pouring .pouch-body { transform: rotate(12deg) translateY(24px); }
+.is-pouring .pouch-strip { transform: translate(55px,-85px) rotate(32deg); opacity: .6; }
+.poured-star { opacity: 0; pointer-events: none; }
+.is-pouring .poured-star { animation: pouch-pour 2.4s cubic-bezier(.25,.6,.5,1) var(--star-delay) infinite both; }
+@keyframes pouch-pour {
+  0%, 5% { opacity: 0; transform: translate(0,20px) scale(.3); }
+  18% { opacity: 1; }
+  48% { opacity: 1; transform: translate(calc(var(--star-x) * .55), -50px) rotate(calc(var(--star-turn) * .45)) scale(.9); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--star-x),var(--star-y)) rotate(var(--star-turn)) scale(.65); }
+}
 @media (max-width: 639px) {
   .home-page .definition-word { font-size: 2.5rem; }
   .home-page .definition-block .section-shell { padding-block: 2rem; }
@@ -607,4 +622,7 @@ body { background: var(--background); }
 @media (prefers-reduced-motion: reduce) {
   .product-stage::before, .flavor-art::before, .flavor-band::before { animation: none; transform: rotate(-8deg); }
   .scroll-entry { opacity: 1; translate: none; transition: none; }
+  .pouch-body, .pouch-strip { transition: none; }
+  .is-pouring .poured-star { animation: none; }
+  .is-pouring .poured-star:nth-child(-n+2) { opacity: 1; transform: translate(var(--star-x),140px) scale(.8); }
 }

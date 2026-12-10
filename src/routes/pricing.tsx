@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { combos, findProduct, formatPrice, lineup, type PurchaseOption } from "@/lib/products";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
+import { PouringPouch } from "@/components/PouringPouch";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({ meta: [
@@ -21,7 +22,7 @@ function BuyCard({ slug, name, desc, images, options, flavorClass, extra }: { sl
   const { add } = useCart();
   const opt = options.find(o => o.id === optId) ?? options[0]!;
   return <article className="price-card">
-    <Link to="/products/$slug" params={{ slug }} className={cn("price-card-art", flavorClass)} aria-label={`View ${name}`}>{images.map((src, i) => <img key={src} src={src} alt="" loading="lazy" className={cn("h-44 w-auto object-contain", images.length > 1 && (i === 0 ? "-mr-8 -rotate-6" : "-ml-8 rotate-6"))} />)}</Link>
+    <Link to="/products/$slug" params={{ slug }} className={cn("price-card-art", flavorClass)} aria-label={`View ${name}`}>{images.map((src, i) => <PouringPouch key={src} src={src} alt={`${name} package`} className={cn("h-44 w-auto object-contain", images.length > 1 && (i === 0 ? "-mr-8 -rotate-6" : "-ml-8 rotate-6"))} />)}</Link>
     <div className="flex flex-1 flex-col p-6">
       <h3 className="font-display text-2xl">{name}</h3>
       {extra && <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{extra}</p>}

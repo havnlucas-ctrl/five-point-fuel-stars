@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StarExplorer } from "@/components/StarExplorer";
 import { lineup } from "@/lib/products";
+import { PouringPouch } from "@/components/PouringPouch";
 
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [
@@ -18,7 +19,7 @@ function AboutPage() {
     <section className="section-shell grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
       <div><p className="eyebrow">About Forma · Take Shape.</p><h1 className="font-display text-5xl leading-[1.05] md:text-7xl">Better Nutrition. Less Complicated.</h1>
         <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-muted-foreground"><p>At Forma, we believe fueling your body shouldn't require a complicated routine.</p><p>That's why we created frozen smoothie stars made with real fruits, vegetables, and functional nutrition, all blended into one convenient format. Just add water or milk, blend, and go.</p></div></div>
-      <div className="about-pouches" aria-hidden="true">{lineup.map((f, i) => <img key={f.slug} src={f.img} alt="" className={`about-pouch about-pouch-${i}`} />)}</div>
+      <div className="about-pouches">{lineup.map((f, i) => <PouringPouch key={f.slug} src={f.img} alt={`${f.name} package`} className={`about-pouch about-pouch-${i}`} />)}</div>
     </section>
     <section className="section-shell text-center"><p className="mx-auto max-w-3xl font-display text-4xl leading-tight md:text-6xl">Just simple nutrition, shaped around your life.</p><Button asChild variant="outline" className="mt-10 h-11 gap-4"><Link to="/products">Explore the lineup<ArrowUpRight /></Link></Button></section>
     <section className="border-t border-border"><div className="section-shell"><p className="eyebrow">The five points of Forma</p><h2 className="section-title">Purpose in every point.</h2><StarExplorer /></div></section>

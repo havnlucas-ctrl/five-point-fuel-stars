@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Minus, Plus, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { findProduct, formatPrice, lineup, combos, type PurchaseOption } from "@/lib/products";
 import { useCart } from "@/lib/cart";
+import { PouringPouch } from "@/components/PouringPouch";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => { const p = findProduct(params.slug); if (!p) throw notFound(); return p; },
@@ -42,7 +43,7 @@ function ProductPage() {
       <div className="lg:sticky lg:top-28 lg:self-start">
         <div className={`product-stage ${stage} ${combo ? "combo-stage" : ""}`}>
           <span className="product-watermark text-foreground" aria-hidden="true">{flavor?.type ?? "DUO"}</span>
-          {product.images.map((src, i) => <img key={src} src={src} alt={`${product.name} package ${i + 1}`} width={700} height={700} className={`product-image ${combo ? (i === 0 ? "combo-a" : "combo-b") : ""}`} />)}
+          {product.images.map((src, i) => <PouringPouch key={src} src={src} alt={`${product.name} package ${i + 1}`} className={`product-image ${combo ? (i === 0 ? "combo-a" : "combo-b") : ""}`} />)}
         </div>
       </div>
       <div>
