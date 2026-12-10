@@ -1,4 +1,5 @@
-import { Snowflake, Droplets, Blend, ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { Snowflake, Droplets, Blend } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
 const steps = [
@@ -7,5 +8,14 @@ const steps = [
   { icon: Blend, title: "Blend. Take shape.", description: "Blend until smooth and go. Real ingredients and functional nutrition, already blended throughout." },
 ];
 export function HowItWorks() {
-  return <section className="bg-muted"><div className="section-shell"><Reveal><div className="mb-12 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">Less prep. More possibility.</p><h2 className="section-title">Your routine, simplified.</h2></div><p className="max-w-xs text-muted-foreground">Performance nutrition that fits your life.<ArrowUpRight className="ml-2 inline h-4 w-4" /></p></div></Reveal><div className="grid gap-10 md:grid-cols-3">{steps.map((s, i) => <Reveal key={s.title}><div className="mb-5 flex items-center justify-between border-t border-border pt-5"><s.icon className="h-7 w-7" strokeWidth={1.5} /><span className="text-xs text-muted-foreground">0{i + 1}</span></div><h3 className="mb-3 font-display text-xl">{s.title}</h3><p className="text-base leading-relaxed text-muted-foreground">{s.description}</p></Reveal>)}</div></div></section>;
+  const [active, setActive] = useState(0);
+  return <section className="routine"><div className="section-shell">
+    <Reveal><p className="eyebrow">Less prep. More possibility.</p><h2 className="section-title mb-4">Your routine, simplified.</h2><p className="mb-8 max-w-md text-lg text-muted-foreground">Three steps. Tap each one to walk through it.</p></Reveal>
+    <div className="routine-progress mb-8" aria-hidden="true"><span style={{ width: `${(active + 1) / steps.length * 100}%` }} /></div>
+    <div role="tablist" aria-label="How Forma works" className="grid gap-5 md:grid-cols-3">{steps.map((s, i) => <Reveal key={s.title}>
+      <button type="button" role="tab" aria-selected={active === i} className={`routine-step routine-${i}`} onClick={() => setActive(i)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+        <div className="mb-5 flex items-center justify-between"><span className="routine-icon"><s.icon className="h-7 w-7" strokeWidth={1.75} /></span><span className="font-display text-4xl opacity-30">0{i + 1}</span></div>
+        <h3 className="mb-3 font-display text-2xl">{s.title}</h3><p className="text-base leading-relaxed text-muted-foreground">{s.description}</p>
+      </button></Reveal>)}</div>
+  </div></section>;
 }

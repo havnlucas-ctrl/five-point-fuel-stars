@@ -39,3 +39,4 @@ use the editor.
 
 - Team roster lives in `src/lib/team.ts` with a count test so every member appears exactly once.
 - Removed routes (e.g. /fundraising) stay as redirects so old links keep working; renamed product slugs resolve via `legacySlugs` so saved carts survive.
+- Global bold-brand styles (gradient headings, btn-pop buttons, on-dark sections, page wipe) live in the 'Bold brand layer' of src/styles.css and PageWipe in __root so every route shares them.

@@ -10,14 +10,22 @@ export const Route = createFileRoute("/team")({
   component: TeamPage,
 });
 
+const palette = [
+  { dept: "var(--energy)", on: "var(--primary-foreground)" },
+  { dept: "var(--orange)", on: "var(--primary)" },
+  { dept: "var(--gold)", on: "var(--primary)", ink: "var(--cocoa)" },
+  { dept: "var(--primary)", on: "var(--primary-foreground)" },
+  { dept: "var(--cocoa)", on: "var(--primary-foreground)" },
+];
+const initials = (n: string) => n.split(" ").map(w => w[0] ?? "").join("").slice(0, 2);
 const isLead = (title: string) => /Chief|Vice President|Director/.test(title);
 
 function TeamPage() {
   return <main>
-    <section className="border-b border-border bg-muted"><div className="section-shell"><p className="eyebrow">Our Story</p><h1 className="font-display text-5xl leading-tight md:text-7xl">The Team</h1><p className="mt-5 max-w-xl text-muted-foreground">The people building Forma, organized by department.</p></div></section>
-    <section className="section-shell space-y-12">{team.map(d => <div key={d.department} className="team-dept">
+    <section className="team-hero on-dark"><div className="section-shell"><p className="eyebrow">Our Story</p><h1 className="font-display text-5xl leading-tight md:text-7xl">The Team</h1><p className="mt-5 max-w-xl text-muted-foreground">The people building Forma, organized by department.</p></div></section>
+    <section className="team-band"><div className="section-shell space-y-12">{team.map((d, i) => { const c = palette[i % palette.length] ?? palette[0]!; return <div key={d.department} className="team-dept" style={{ ["--dept" as string]: c.dept, ["--dept-on" as string]: c.on, ["--dept-ink" as string]: c.ink ?? c.dept }}>
       <h2 className="font-display text-2xl">{d.department}</h2>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{d.members.map(m => <li key={m.name} className={isLead(m.title) ? "team-member is-lead" : "team-member"}><span className="block font-semibold">{m.name}</span><span className="text-sm text-muted-foreground">{m.title}</span></li>)}</ul>
-    </div>)}</section>
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{d.members.map(m => <li key={m.name} tabIndex={0} className={isLead(m.title) ? "team-member is-lead" : "team-member"}><span className="team-avatar" aria-hidden="true">{initials(m.name)}</span><span className="block font-semibold">{m.name}{isLead(m.title) && <span className="team-lead-badge">Lead</span>}</span><span className="text-sm text-muted-foreground">{m.title}</span><span className="team-reveal">{d.department} · Forma</span></li>)}</ul>
+    </div>; })}</div></section>
   </main>;
 }
