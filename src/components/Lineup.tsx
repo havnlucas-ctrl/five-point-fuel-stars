@@ -38,7 +38,7 @@ export function Lineup({ initialType = "PRE" }: { initialType?: "PRE" | "POST" }
           <Link to="/products/$slug" params={{ slug: flavor.slug }} className="mb-6 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4">View full details<ArrowRight className="h-4 w-4" /></Link>
           <div className="border-y border-border py-5"><p className="mb-3 text-xs font-semibold uppercase tracking-widest">Functional nutrition</p><ul className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">{flavor.fx.map(x => <li key={x} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />{x}</li>)}</ul></div>
           <p className="my-5 text-sm font-semibold">{flavor.tags}</p>
-          <PurchaseButton slug={flavor.slug} optionId="10-pack" size="lg" className="h-13 w-full justify-between px-6 sm:max-w-xs"><span>Add to cart</span><Plus /></PurchaseButton>
+          <PurchaseButton slug={flavor.slug} optionId="10-pack" size="lg" className="lineup-buy h-13 w-full justify-between px-6 sm:max-w-xs"><span>Add to cart</span><Plus /></PurchaseButton>
         </div>
       </div>
       <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">One frozen format. Your choice of fuel or recovery.<ArrowRight className="h-4 w-4" /></p>

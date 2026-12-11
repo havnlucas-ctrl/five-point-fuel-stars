@@ -627,3 +627,7 @@ body { background: var(--background); }
   .is-pouring .poured-star { animation: none; }
   .is-pouring .poured-star { opacity: 1; transform: translate(var(--star-x),var(--star-y)); }
 }
+
+/* Lineup buy button: cream surface with teal text so it stays visible on every flavor color. */
+.flavor-band .lineup-buy { background: var(--surface-white, #fff); background-image: none; color: oklch(0.324009 0.043016 219.7898); }
+.flavor-band .lineup-buy:hover { background: var(--surface-white, #fff); color: oklch(0.324009 0.043016 219.7898); }
