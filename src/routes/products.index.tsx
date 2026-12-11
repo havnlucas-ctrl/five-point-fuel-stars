@@ -1,5 +1,2 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Lineup } from "@/components/Lineup";
-import { ComboCards } from "@/components/ComboCards";
-export const Route = createFileRoute("/products/")({ validateSearch: (s: Record<string, unknown>): { type?: "PRE" | "POST" } => (s["type"] === "PRE" || s["type"] === "POST" ? { type: s["type"] } : {}), head: () => ({ meta: [{ title: "Our Products — Forma | PRE & POST Smoothies" }, { name: "description", content: "Discover Green Power, Berry Boost, Golden Recovery and Chocolate Strawberry. Frozen smoothie stars for fuel and recovery." }, { property: "og:title", content: "Our Products — Forma" }, { property: "og:description", content: "Four real-ingredient flavors. PRE-workout fuel and POST-workout recovery." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: ProductsPage });
-function ProductsPage() { const { type } = Route.useSearch(); return <main><div className="site-container pt-12"><p className="eyebrow">Our products</p><h1 className="font-display text-5xl leading-tight md:text-6xl">Small stars. Big purpose.</h1></div><Lineup initialType={type ?? "PRE"} /><ComboCards /></main>; }
+import { createFileRoute, redirect } from "@tanstack/react-router";
+export const Route = createFileRoute("/products/")({ beforeLoad: () => { throw redirect({ to: "/blends", statusCode: 301 }); } });

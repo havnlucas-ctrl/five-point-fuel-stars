@@ -15,10 +15,6 @@ function Contact() {
   const [opened, setOpened] = useState(false);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const get = (k: string) => String(f.get(k) ?? "");
-    const body = `Name: ${get("name")}\nEmail: ${get("email")}\nOrder number: ${get("order") || "—"}\n\n${get("message")}`;
-    window.location.href = `mailto:forma.ca@outlook.com?subject=${encodeURIComponent(`Customer Care request${get("order") ? ` — order ${get("order")}` : ""}`)}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   };
   return <Page title="Customer Care"><CareLinks />
@@ -30,7 +26,7 @@ function Contact() {
       <label className="grid gap-2 font-semibold sm:col-span-2">Order number <span className="text-sm font-normal text-muted-foreground">Optional</span><input name="order" className={field} /></label>
       <label className="grid gap-2 font-semibold sm:col-span-2">Message<textarea name="message" required rows={5} className="w-full rounded-md border border-input bg-background p-4 text-base" /></label>
       <div className="sm:col-span-2"><Button type="submit" size="lg" className="h-12 px-6">Send message</Button>
-      <p className="mt-3 text-sm text-muted-foreground" role="status">{opened ? "Your email app should now be open with your message ready — press send there to reach us." : "Sending opens your email app with your message filled in."}</p></div>
+      <p className="mt-3 text-sm text-muted-foreground" role="status">{opened ? "Demo message complete—your information hasn’t been sent or saved." : "Demo only—please don’t enter real personal information. This form doesn’t send or save your message."}</p></div>
     </form>
   </Page>;
 }

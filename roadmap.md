@@ -12,3 +12,12 @@
 - [x] Public ingredients limited to confirmed info.
 - [x] About, Team, Donations pages; Fundraising/Sponsorship removed.
 - [ ] Add the real donation QR code (waiting on the file).
+
+# December website refinements
+- [x] Apply supplied fonts, navigation and Customer Care dropdown.
+- [x] Replace Products listing with Blends and preserve old URLs.
+- [x] Make hero static; add direct horizontal lineup controls; update stars and contrast.
+- [x] Update About, Team, How It Works, Donations and Newsletter.
+- [x] Add Terms and Privacy with accurate hosting and analytics disclosures.
+- [x] Add supplied Instagram and TikTok profile links.
+- [x] Verify desktop/mobile flows and purchase selections.

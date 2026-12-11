@@ -32,7 +32,7 @@ use the editor.
 ## Frontend architecture
 - Resolve purchase destinations by exact product and option through `purchase-links`; use shared PurchaseButton and disable unmapped options rather than guessing checkout URLs. Keep `/cart` as a redirect to `/shop` for old links, with no internal cart state.
 - Serve portable Forma logos and pouch images from repository files in `public/images` using `/images/` paths, not hosted asset pointers, so external hosts can serve them.
-- Keep product data in `src/lib/products.ts` and reuse `Lineup` for home, products, and shop so flavor information and shopping behavior stay consistent.
+- Keep product data in `src/lib/products.ts` and reuse `Lineup` for home and shop so flavor information and shopping behavior stay consistent.
 - Shared header and footer belong in the root layout; content pages use shared editorial layout tokens to maintain consistent presentation.
 - Use CSS motion and IntersectionObserver for presentation effects, with reduced-motion support, to avoid heavy animation dependencies.
 - Keep the shared announcement in SiteHeader and flavor-stage styling in global semantic tokens so branding applies across every route and catalog view.
@@ -46,3 +46,7 @@ use the editor.
 - Scope home colored-surface typography with `.home-page`; keep shared Lineup behavior intact and use CSS star silhouettes for product backdrops.
 - Mount PageScrollEffects in the root for shared reading progress and IntersectionObserver reveals; respect reduced motion and avoid transforming sticky layouts or controls.
 - Use PouringPouch for promotional pouch images; pair poured stars through pouch-stars with no fallback flavor, SVG tear clips, and reduced-motion-safe hover/focus/touch states.
+
+- Keep `/blends` as the catalog; redirect old `/pricing` and `/products` listing URLs there while preserving individual product detail URLs. This avoids breaking saved external links.
+- Use native horizontal scrolling with pointer drag, wheel, keyboard and arrow controls for ProductShowcase; never couple it to page scroll, so browsing remains direct and accessible.
+- Keep legal statements in the shared legal content module aligned with actual demo forms, external purchase links, hosting and visitor analytics; never claim an internal cart or zero technical collection.

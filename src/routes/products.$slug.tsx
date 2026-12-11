@@ -13,7 +13,7 @@ export const Route = createFileRoute("/products/$slug")({
     const desc = loaderData?.desc ?? "Forma frozen performance smoothie.";
     return { meta: [{ title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }, { property: "og:type", content: "product" }, { name: "twitter:card", content: "summary_large_image" }] };
   },
-  notFoundComponent: () => <main className="section-shell"><h1 className="section-title mb-6">Product not found</h1><Button asChild><Link to="/products">Back to products</Link></Button></main>,
+  notFoundComponent: () => <main className="section-shell"><h1 className="section-title mb-6">Product not found</h1><Button asChild><Link to="/blends">Back to blends</Link></Button></main>,
   component: ProductPage,
 });
 
@@ -36,7 +36,7 @@ function ProductPage() {
   const stage = flavor ? flavor.color.split(" ")[0] : "bg-green";
   const others = [...lineup.map(l => ({ slug: l.slug, name: l.name })), ...combos.map(c => ({ slug: c.slug, name: c.name }))].filter(p => p.slug !== product.slug);
   return <main key={product.slug} className="pdp-enter">
-    <div className="site-container pt-8"><Button asChild variant="ghost" className="-ml-3"><Link to="/products"><ArrowLeft />Back to products</Link></Button></div>
+    <div className="site-container pt-8"><Button asChild variant="ghost" className="-ml-3"><Link to="/blends"><ArrowLeft />Back to blends</Link></Button></div>
     <section className="site-container grid gap-10 py-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-12">
       <div className="lg:sticky lg:top-28 lg:self-start">
         <div className={`product-stage ${stage} ${combo ? "combo-stage" : ""}`}>

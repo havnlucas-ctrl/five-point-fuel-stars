@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BlendsRouteImport } from './routes/blends'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DonationsRouteImport } from './routes/donations'
@@ -20,9 +21,11 @@ import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WarrantyRouteImport } from './routes/warranty'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
@@ -35,6 +38,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlendsRoute = BlendsRouteImport.update({
+  id: '/blends',
+  path: '/blends',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -82,6 +90,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReturnsRoute = ReturnsRouteImport.update({
   id: '/returns',
   path: '/returns',
@@ -95,6 +108,11 @@ const ShopRoute = ShopRouteImport.update({
 const TeamRoute = TeamRouteImport.update({
   id: '/team',
   path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WarrantyRoute = WarrantyRouteImport.update({
@@ -116,6 +134,7 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blends': typeof BlendsRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/donations': typeof DonationsRoute
@@ -125,9 +144,11 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/team': typeof TeamRoute
+  '/terms': typeof TermsRoute
   '/warranty': typeof WarrantyRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
@@ -135,6 +156,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blends': typeof BlendsRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/donations': typeof DonationsRoute
@@ -144,9 +166,11 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/team': typeof TeamRoute
+  '/terms': typeof TermsRoute
   '/warranty': typeof WarrantyRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products': typeof ProductsIndexRoute
@@ -155,6 +179,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blends': typeof BlendsRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/donations': typeof DonationsRoute
@@ -164,9 +189,11 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shop': typeof ShopRoute
   '/team': typeof TeamRoute
+  '/terms': typeof TermsRoute
   '/warranty': typeof WarrantyRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
@@ -176,6 +203,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/blends'
     | '/cart'
     | '/contact'
     | '/donations'
@@ -185,9 +213,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/newsletter'
     | '/pricing'
+    | '/privacy'
     | '/returns'
     | '/shop'
     | '/team'
+    | '/terms'
     | '/warranty'
     | '/products/$slug'
     | '/products/'
@@ -195,6 +225,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/blends'
     | '/cart'
     | '/contact'
     | '/donations'
@@ -204,9 +235,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/newsletter'
     | '/pricing'
+    | '/privacy'
     | '/returns'
     | '/shop'
     | '/team'
+    | '/terms'
     | '/warranty'
     | '/products/$slug'
     | '/products'
@@ -214,6 +247,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/blends'
     | '/cart'
     | '/contact'
     | '/donations'
@@ -223,9 +257,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/newsletter'
     | '/pricing'
+    | '/privacy'
     | '/returns'
     | '/shop'
     | '/team'
+    | '/terms'
     | '/warranty'
     | '/products/$slug'
     | '/products/'
@@ -234,6 +270,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BlendsRoute: typeof BlendsRoute
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
   DonationsRoute: typeof DonationsRoute
@@ -243,9 +280,11 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   NewsletterRoute: typeof NewsletterRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   ReturnsRoute: typeof ReturnsRoute
   ShopRoute: typeof ShopRoute
   TeamRoute: typeof TeamRoute
+  TermsRoute: typeof TermsRoute
   WarrantyRoute: typeof WarrantyRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
@@ -265,6 +304,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blends': {
+      id: '/blends'
+      path: '/blends'
+      fullPath: '/blends'
+      preLoaderRoute: typeof BlendsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -330,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/returns': {
       id: '/returns'
       path: '/returns'
@@ -349,6 +402,13 @@ declare module '@tanstack/react-router' {
       path: '/team'
       fullPath: '/team'
       preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/warranty': {
@@ -378,6 +438,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BlendsRoute: BlendsRoute,
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
   DonationsRoute: DonationsRoute,
@@ -387,9 +448,11 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   NewsletterRoute: NewsletterRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   ReturnsRoute: ReturnsRoute,
   ShopRoute: ShopRoute,
   TeamRoute: TeamRoute,
+  TermsRoute: TermsRoute,
   WarrantyRoute: WarrantyRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   ProductsIndexRoute: ProductsIndexRoute,

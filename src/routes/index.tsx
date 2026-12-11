@@ -5,7 +5,7 @@ import { Lineup } from "@/components/Lineup";
 import { Reveal } from "@/components/Reveal";
 import { ProductShowcase } from "@/components/ProductShowcase";
 import { ComboCards } from "@/components/ComboCards";
-import { useEffect, type MouseEvent } from "react";
+import { type MouseEvent } from "react";
 import hero from "@/assets/forma-performance-stars.jpg";
 import originalStars from "@/assets/hero-stars.jpg";
 
@@ -26,17 +26,9 @@ function tilt(e: MouseEvent<HTMLElement>) {
 }
 function untilt(e: MouseEvent<HTMLElement>) { e.currentTarget.style.setProperty("--rx", "0deg"); e.currentTarget.style.setProperty("--ry", "0deg"); }
 function Index() {
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => document.documentElement.style.setProperty("--hero-y", `${Math.min(window.scrollY, 900) * 0.3}px`)); };
-    on(); window.addEventListener("scroll", on, { passive: true });
-    return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
-  }, []);
   return <main className="home-page">
     <section className="forma-hero relative isolate overflow-hidden">
       <img src={hero} alt="Green, berry, golden and chocolate frozen Forma smoothie stars with real fruit" width={1920} height={1088} fetchPriority="high" className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover" />
-      {[["8%","62%",34],["40%","18%",22],["52%","80%",18]].map(([l,t,sz]) => <Star key={String(l)} className="hero-star fill-current" style={{ left: String(l), top: String(t), width: Number(sz), height: Number(sz) }} aria-hidden="true" />)}
       <div className="hero-copy site-container relative flex h-full flex-col justify-center py-14 md:py-20">
         <p className="eyebrow hero-enter mb-7 flex items-center gap-2"><Star className="h-3.5 w-3.5" />Frozen performance nutrition</p>
         <h1 className="hero-enter mb-6 font-display text-6xl leading-[1.04] md:text-7xl"><span className="block">Forma.</span><span className="block">Take Shape.</span></h1>
@@ -53,7 +45,7 @@ function Index() {
       <Reveal className="overflow-hidden rounded-lg"><img src={originalStars} alt="Forma green and berry frozen smoothie stars" width={1600} height={1008} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" /></Reveal>
       <Reveal><p className="eyebrow">Our company</p><h2 className="section-title mb-6">Good nutrition.<br />In great shape.</h2><p className="mb-4 leading-relaxed text-muted-foreground">Forma makes pre-blended frozen smoothie stars designed around the two sides of performance: <strong className="text-foreground">fuel before</strong> and <strong className="text-foreground">recovery after.</strong></p><p className="mb-6 leading-relaxed text-muted-foreground">Each five-point star combines real fruits and vegetables with functional nutrition blended throughout. Just add water or milk, blend, and go — no powders to measure, produce to prep, or separate supplement routine.</p><Button asChild variant="outline" className="h-11 gap-6"><Link to="/about">Our Story<ArrowUpRight /></Link></Button></Reveal>
     </section>
-    <section className="moments on-dark"><span className="moments-ring" style={{ width: 520, height: 520, right: -160, top: -200 }} aria-hidden="true" /><span className="moments-ring" style={{ width: 300, height: 300, left: -120, bottom: -100 }} aria-hidden="true" /><div className="section-shell relative"><Reveal><p className="eyebrow">Why Forma</p><div className="grid gap-6 md:grid-cols-2"><h2 className="section-title">Two moments.<br />One simple format.</h2><p className="max-w-lg text-lg leading-relaxed text-muted-foreground">Built for athletes, gym-goers, college students, and anyone who wants dependable performance nutrition without making a smoothie from scratch.</p></div></Reveal>
+    <section className="moments on-dark"><svg className="moments-star moments-star-large" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 61 35 96 35 68 56 79 91 50 70 21 91 32 56 4 35 39 35Z" /></svg><svg className="moments-star moments-star-small" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 61 35 96 35 68 56 79 91 50 70 21 91 32 56 4 35 39 35Z" /></svg><div className="section-shell relative"><Reveal><p className="eyebrow">Why Forma</p><div className="grid gap-6 md:grid-cols-2"><h2 className="section-title">Two moments.<br />One simple format.</h2><p className="max-w-lg text-lg leading-relaxed text-muted-foreground">Built for athletes, gym-goers, college students, and anyone who wants dependable performance nutrition without making a smoothie from scratch.</p></div></Reveal>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         <Reveal><article className="moment-card moment-pre" onMouseMove={tilt} onMouseLeave={untilt}><span className="moment-big" aria-hidden="true">PRE</span><Zap className="mb-7 h-10 w-10" /><p className="mb-2 text-sm font-semibold uppercase tracking-widest">Before the workout</p><h3 className="mb-4 font-display text-4xl md:text-5xl">PRE. Go all in.</h3><p className="mb-6 max-w-md text-lg leading-relaxed">Lighter and refreshing. Both PRE flavors share one functional formula, so you choose on taste without sacrificing performance.</p><div>{["Energy", "Hydration", "Performance"].map(t => <span key={t} className="moment-chip">{t}</span>)}</div></article></Reveal>
         <Reveal><article className="moment-card moment-post" onMouseMove={tilt} onMouseLeave={untilt}><span className="moment-big" aria-hidden="true">POST</span><Dumbbell className="mb-7 h-10 w-10" /><p className="mb-2 text-sm font-semibold uppercase tracking-widest">After the workout</p><h3 className="mb-4 font-display text-4xl md:text-5xl">POST. Build back.</h3><p className="mb-6 max-w-md text-lg leading-relaxed">Richer and substantial, with whey protein, coconut water electrolytes and real-fruit carbohydrates to help you replenish.</p><div>{["Protein", "Replenishment", "Recovery"].map(t => <span key={t} className="moment-chip">{t}</span>)}</div></article></Reveal>

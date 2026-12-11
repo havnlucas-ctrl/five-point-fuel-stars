@@ -47,8 +47,8 @@
   --color-cocoa: var(--cocoa);
   --color-pre-soft: var(--pre-soft);
   --color-post-soft: var(--post-soft);
-  --font-display: "Archivo Black", sans-serif;
-  --font-sans: "Hind", sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "Poppins", sans-serif;
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -242,8 +242,8 @@ footer a:hover { color: var(--berry); }
 .showcase-track { display: flex; gap: 1.5rem; padding-inline: max(1.5rem, calc((100vw - 1200px) / 2)); will-change: transform; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .showcase-card { flex: 0 0 min(80vw, 360px); scroll-snap-align: start; padding: 1.5rem; border-radius: 8px; }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .showcase-pin { position: sticky; top: 5rem; height: calc(100vh - 5rem); }
-  .showcase-track { overflow: visible; }
+  .showcase-pin { position: static; height: auto; }
+  .showcase-track { overflow-x: auto; }
   .showcase-card { flex-basis: 380px; }
 }
 .parallax { will-change: transform; }
@@ -254,7 +254,7 @@ footer a:hover { color: var(--berry); }
 .policy ul, .policy ol { padding-left: 1.25rem; display: grid; gap: .5rem; } .policy ul { list-style: disc; } .policy ol { list-style: decimal; }
 
 /* Hero parallax driven by --hero-y (set on scroll, skipped for reduced motion) */
-.hero-photo { transform: translate3d(0, var(--hero-y, 0px), 0) scale(1.08); }
+.hero-photo { transform: none; animation: none; transition: none; }
 @media (prefers-reduced-motion: reduce) { .hero-photo { transform: none; } }
 
 /* Shared official brand and flavor art direction. */
@@ -613,7 +613,7 @@ body { background: var(--background); }
 .is-pouring .poured-star { animation: pouch-pour .8s cubic-bezier(.2,.9,.3,1.2) var(--star-delay) both, star-hover 2.6s ease-in-out calc(var(--star-delay) + .8s) infinite; }
 @keyframes star-hover { 0%, 100% { opacity: 1; transform: translate(var(--star-x), var(--star-y)) rotate(var(--star-turn)); } 50% { opacity: 1; transform: translate(var(--star-x), calc(var(--star-y) - 14px)) rotate(calc(var(--star-turn) * -1)); } }
 @keyframes pouch-pour {
-  0% { opacity: 0; transform: translate(0,40px) scale(.3); }
+  0% { opacity: 0; transform: translate(var(--star-x), -110px) rotate(var(--star-turn)) scale(.65); }
   100% { opacity: 1; transform: translate(var(--star-x),var(--star-y)) rotate(var(--star-turn)); }
 }
 @media (max-width: 639px) {
@@ -631,3 +631,38 @@ body { background: var(--background); }
 /* Lineup buy button: cream surface with teal text so it stays visible on every flavor color. */
 .flavor-band .lineup-buy { background: var(--surface-white, #fff); background-image: none; color: oklch(0.324009 0.043016 219.7898); }
 .flavor-band .lineup-buy:hover { background: var(--surface-white, #fff); color: oklch(0.324009 0.043016 219.7898); }
+
+/* Official typography and December editorial refinements. */
+body, input, textarea, select, button { font-family: var(--font-sans); }
+h1, h2, .font-display, .section-title { font-family: var(--font-display); font-weight: 400; }
+h3:not(.font-display), h4, label, button, .eyebrow { font-family: var(--font-sans); font-weight: 600; }
+* { letter-spacing: 0 !important; }
+.forma-hero .hero-photo { transform: none; translate: none; animation: none; transition: none; }
+.showcase-pin { position: static; height: auto; overflow: visible; }
+.showcase-track { position: relative; overflow-x: auto; overflow-y: hidden; padding-block: 2rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--gold) var(--primary); cursor: grab; touch-action: pan-x pan-y; }
+.showcase-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.showcase-track .showcase-card { position: relative; overflow: visible; min-width: 0; }
+.showcase .site-container button { color: var(--surface-white); border-color: var(--surface-white); background: transparent; }
+.showcase .site-container button:hover { background: var(--surface-white); color: var(--primary); }
+.flavor-band .product-stage { overflow: visible; }
+.flavor-band .product-image { width: 76%; height: 76%; }
+.flavor-band { overflow: clip; overflow-clip-margin: 1rem; }
+.flavor-band .lineup-buy, .flavor-band .lineup-buy:hover { color: var(--primary-brand); background: var(--surface-white); background-image: none; border: 2px solid var(--surface-white); }
+:root { --primary-brand: oklch(0.324009 0.043016 219.7898); }
+.moments-star { position: absolute; fill: none; stroke: var(--energy); stroke-width: .5; opacity: .6; pointer-events: none; }
+.moments-star-large { width: 520px; height: 520px; right: -120px; top: -150px; rotate: 12deg; }
+.moments-star-small { width: 300px; height: 300px; left: -90px; bottom: -90px; rotate: -16deg; }
+.blends-page .price-card { min-width: 0; overflow: visible; border-radius: 8px; }
+.blends-page .price-card-art { flex-shrink: 0; border-radius: 8px 8px 0 0; overflow: hidden; }
+.blends-page .price-card > div { min-width: 0; }
+.blends-page .price-card [role="radio"] { min-width: 0; white-space: normal; height: auto; align-items: start; display: flex; flex-direction: column; }
+.blends-page .price-card > div > div:last-child, .blends-page .plan-card > div:last-child { flex-wrap: wrap; }
+.blends-page .price-card a:not(.price-card-art), .blends-page .plan-card a { min-height: 3rem; white-space: normal; }
+.about-pouches { position: relative; height: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; min-width: 0; }
+.about-pouches .about-pouch { position: static; width: 100%; height: auto; max-height: 18rem; rotate: 0deg; }
+.about-page > section:first-child { align-items: center; }
+.editorial-band { background: linear-gradient(180deg,var(--background),var(--secondary),var(--background)); }
+.donate-band .partner-title { color: var(--surface-white); background-image: none; }
+.legal-page .page-content { overflow-wrap: anywhere; }
+@media (max-width: 639px) { .showcase-track { padding-inline: 1.25rem; } .blends-page .price-card > div > div:last-child a { width: 100%; } .about-pouches .about-pouch { max-height: 14rem; } }
+@media (prefers-reduced-motion: reduce) { .showcase-track { scroll-behavior: auto; } }
