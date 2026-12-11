@@ -21,10 +21,10 @@ export function SiteHeader() {
           <div className="nav-dropdown invisible absolute right-0 top-full min-w-64 rounded-lg border border-border bg-background p-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">{group.links.map(n => <Button asChild variant="ghost" key={n.to} className="w-full justify-start"><Link to={n.to}>{n.label}</Link></Button>)}</div>
         </div>)}
       </nav>
-      <div className="flex items-center gap-2"><Button asChild className="hidden h-10 px-5 sm:inline-flex"><Link to="/shop">Shop<ArrowUpRight /></Link></Button><Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="lg:hidden">{open ? <X /> : <Menu />}</Button></div>
+      <div className="flex items-center gap-2"><Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="lg:hidden">{open ? <X /> : <Menu />}</Button></div>
     </div>
     {open && <nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-menu max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-border bg-background px-6 py-5 lg:hidden">
-      {[...nav, { label: "Shop", to: "/shop" } as const].map(n => <Button asChild variant="ghost" key={n.to} className="h-12 w-full justify-between"><Link to={n.to}>{n.label}<ArrowUpRight /></Link></Button>)}
+      {nav.map(n => <Button asChild variant="ghost" key={n.to} className="h-12 w-full justify-between"><Link to={n.to}>{n.label}<ArrowUpRight /></Link></Button>)}
       {[{ label: "Our Story", links: storyLinks }, { label: "Customer Care", links: careLinks }].map(group => <details key={group.label} className="border-t border-border py-3"><summary className="cursor-pointer font-semibold">{group.label}</summary><div className="mt-2 flex flex-col">{group.links.map(n => <Button asChild variant="ghost" key={n.to} className="h-auto min-h-12 justify-start whitespace-normal text-left"><Link to={n.to}>{n.label}</Link></Button>)}</div></details>)}
     </nav>}
   </header>;

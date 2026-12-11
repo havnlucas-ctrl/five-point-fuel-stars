@@ -1,3 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Lineup } from "@/components/Lineup";
-export const Route = createFileRoute("/shop")({ head: () => ({ meta: [{ title: "Shop Forma — Find Your Frozen Smoothie" }, { name: "description", content: "Choose your PRE and POST Forma flavors and buy frozen performance smoothies." }, { property: "og:title", content: "Shop Forma" }, { property: "og:description", content: "Find your flavor. Fuel before and recover after with Forma." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: () => <main><div className="site-container pt-12"><p className="eyebrow">Shop Forma</p><h1 className="font-display text-5xl leading-tight md:text-6xl">Your next move starts here.</h1><p className="mt-5 text-muted-foreground">Explore the flavors and find your next Forma.</p></div><Lineup /></main> });
+import { createFileRoute, redirect } from "@tanstack/react-router";
+
+// The shop page was removed; old /shop links now go to the blends catalog.
+export const Route = createFileRoute("/shop")({
+  beforeLoad: () => { throw redirect({ to: "/blends", statusCode: 301 }); },
+});
