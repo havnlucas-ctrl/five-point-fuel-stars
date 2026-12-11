@@ -5,9 +5,9 @@ import { Page } from "@/components/Page";
 import { CareLinks } from "@/components/PolicyPage";
 import { Button } from "@/components/ui/button";
 
-const d = "Contact FORMA Customer Care at forma.ca@outlook.com for orders, returns, warranty claims and questions.";
+const d = "Contact Forma at forma.ca@outlook.com for orders, returns, warranty claims and questions.";
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: [{ title: "Customer Care — Forma" }, { name: "description", content: d }, { property: "og:title", content: "Customer Care — Forma" }, { property: "og:description", content: d }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "Contact — Forma" }, { name: "description", content: d }, { property: "og:title", content: "Contact — Forma" }, { property: "og:description", content: d }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Contact,
 });
 const field = "h-12 w-full rounded-md border border-input bg-background px-4 text-base";
@@ -17,7 +17,7 @@ function Contact() {
     e.preventDefault();
     setOpened(true);
   };
-  return <Page title="Customer Care"><CareLinks />
+  return <Page title="Contact"><CareLinks />
     <p>Questions about an order, a return, or a warranty claim? Our team reviews requests within 24–48 hours.</p>
     <a href="mailto:forma.ca@outlook.com" className="inline-flex items-center gap-3 font-semibold"><Mail className="h-5 w-5" />forma.ca@outlook.com</a>
     <form onSubmit={submit} className="grid gap-4 rounded-lg border border-border p-6 text-base sm:grid-cols-2">
