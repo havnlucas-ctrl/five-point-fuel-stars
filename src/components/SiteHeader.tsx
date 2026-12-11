@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { User, Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Announcement } from "@/components/Announcement";
@@ -20,7 +20,6 @@ export function SiteHeader() {
         <Button asChild variant="ghost" className={path === "/contact" ? "text-foreground" : "text-muted-foreground"}><Link to="/contact">Customer Care</Link></Button>
       </nav>
       <div className="flex items-center gap-1.5 md:gap-3">
-        <Button asChild variant="ghost" size="icon" title="Login"><Link to="/login" aria-label="Login"><User strokeWidth={1.5} /></Link></Button>
         <Button asChild className="hidden h-10 px-5 sm:inline-flex"><Link to="/shop">Shop<ArrowUpRight /></Link></Button>
         <Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="lg:hidden">{open ? <X /> : <Menu />}</Button>
       </div>

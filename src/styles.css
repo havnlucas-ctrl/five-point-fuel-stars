@@ -570,14 +570,14 @@ body { background: var(--background); }
 .home-page .showcase .section-title { color: var(--surface-white); }
 .home-page .showcase .section-title { background-image: none; }
 .home-page .showcase .eyebrow { opacity: 1; }
-.home-page .flavor-band[data-flavor] { --band-fg: var(--surface-white); --muted-foreground: var(--surface-white); }
-.home-page .flavor-band[data-flavor] .eyebrow,
-.home-page .flavor-band[data-flavor] .section-title { color: var(--surface-white); background-image: none; }
-.home-page .flavor-band[data-flavor] .product-stage,
+.flavor-band[data-flavor] { --band-fg: var(--surface-white); --muted-foreground: var(--surface-white); }
+.flavor-band[data-flavor] .eyebrow,
+.flavor-band[data-flavor] .section-title { color: var(--surface-white); background-image: none; }
+.flavor-band[data-flavor] .product-stage,
 .home-page .flavor-art { --stage-foreground: var(--surface-white); }
-.home-page .flavor-band [role="tab"], .home-page .flavor-band button { color: var(--surface-white); }
-.home-page .flavor-band [role="tab"][aria-selected="true"],
-.home-page .flavor-band button[aria-pressed="true"] { background: var(--band-base); color: var(--surface-white); }
+.flavor-band [role="tab"], .flavor-band button { color: var(--surface-white); }
+.flavor-band [role="tab"][aria-selected="true"],
+.flavor-band button[aria-pressed="true"] { background: var(--band-base); color: var(--surface-white); }
 
 /* A floating five-point star replaces circular and stripe product backdrops. */
 .product-stage::before, .flavor-art::before {
