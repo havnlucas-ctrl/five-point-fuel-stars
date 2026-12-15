@@ -38,6 +38,7 @@ use the editor.
 - Keep the shared announcement in SiteHeader and flavor-stage styling in global semantic tokens so branding applies across every route and catalog view.
 - Keep StarExplorer on About and HowItWorks on How It Works, not on home; shared sections retain their dedicated-page interactions without cluttering home.
 - StarExplorer's clipped SVG segments share equal center-to-arm hit areas for pointer and keyboard access.
+- Keep StarExplorer's faceted artwork, energy trail, and named point buttons synchronized to one active value; respect reduced motion so all input methods share the same experience.
 - Keep supplied preparation and storage values in the shared FAQ module and test numeric rules independently of presentation.
 
 - Team roster lives in `src/lib/team.ts` with a count test so every member appears exactly once.

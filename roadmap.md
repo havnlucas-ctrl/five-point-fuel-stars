@@ -14,6 +14,7 @@
 - [ ] Add the real donation QR code (waiting on the file).
 
 # December website refinements
+- [x] Restore thick display headings and elevate About's interactive Five Points star.
 - [x] Apply supplied fonts, navigation and Customer Care dropdown.
 - [x] Replace Products listing with Blends and preserve old URLs.
 - [x] Make hero static; add direct horizontal lineup controls; update stars and contrast.
