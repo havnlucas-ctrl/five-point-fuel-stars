@@ -12,13 +12,9 @@ function AboutPage() {
   <section className="section-shell grid items-center gap-12 lg:grid-cols-2">
    <div className="min-w-0"><p className="eyebrow">About Forma · Take Shape.</p><h1 className="font-display text-5xl leading-tight md:text-7xl">Better Nutrition. Less Complicated.</h1><p className="mt-6 text-lg leading-relaxed text-muted-foreground">At Forma, we believe fueling your body shouldn't require a complicated routine. Frozen smoothie stars bring real fruits, vegetables, and functional nutrition into one convenient format.</p><Button asChild size="lg" className="mt-8 h-auto min-h-12 whitespace-normal"><Link to="/team">Meet the Whole Team!<ArrowUpRight /></Link></Button></div>
    <figure className="about-packaging" aria-label="The four Forma blends">
-    <div className="about-packaging-top"><span>Fuel before. Recover after.</span><span aria-hidden="true">01 — 04</span></div>
-    <svg className="about-packaging-outline" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 61 35 96 35 68 56 79 91 50 70 21 91 32 56 4 35 39 35Z" /></svg>
-    <div className="about-packaging-grid">{lineup.map((f, i) => <div key={f.slug} className="about-packaging-item" data-flavor={f.slug}>
+    <div className="about-packaging-grid">{lineup.map((f, i) => <div key={f.slug} className="about-packaging-item">
      <div className="about-packaging-art"><img src={f.img} alt={`${f.name} package`} width={500} height={760} fetchPriority={i === 0 ? "high" : "auto"} /></div>
-     <div className="about-packaging-label"><span>{f.type}</span><strong>{f.name}</strong></div>
     </div>)}</div>
-    <figcaption>Four blends. One simple format.<span aria-hidden="true">✦</span></figcaption>
    </figure>
   </section>
   <section className="on-dark"><div className="section-shell"><p className="eyebrow">Our mission</p><h2 className="section-title mb-6">Quality meets convenience.</h2><p className="max-w-4xl text-xl leading-relaxed">Forma strives to make fueling before and recovering after any workout effortless by blending organic fruits, vegetables, and functional supplements into frozen smoothie stars, so no one has to choose between nutritional quality and convenience.</p></div></section>
