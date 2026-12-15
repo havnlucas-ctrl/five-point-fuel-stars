@@ -51,5 +51,5 @@ use the editor.
 - Use PouringPouch for promotional pouch images; pair poured stars through pouch-stars with no fallback flavor, SVG tear clips, and reduced-motion-safe hover/focus/touch states.
 
 - Keep `/blends` as the catalog; redirect old `/pricing` and `/products` listing URLs there while preserving individual product detail URLs. This avoids breaking saved external links.
-- Use native horizontal scrolling with pointer drag, wheel, keyboard and arrow controls for ProductShowcase; never couple it to page scroll, so browsing remains direct and accessible.
+- Use native horizontal scrolling with pointer drag, horizontal trackpad gestures, keyboard and arrow controls for ProductShowcase; never intercept vertical wheel events, so page scrolling remains uninterrupted.
 - Keep legal statements in the shared legal content module aligned with actual demo forms, external purchase links, hosting and visitor analytics; never claim an internal cart or zero technical collection.
