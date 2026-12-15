@@ -450,9 +450,12 @@ h1.font-display, .section-title, .grad-text {
 
 /* Definition */
 .definition-block { background: linear-gradient(115deg, var(--orange) 10%, color-mix(in oklab, var(--orange) 78%, var(--energy)) 100%); color: var(--surface-white); }
-.definition-word { font-family: var(--font-display); font-weight: 800; line-height: 1.1; margin-bottom: .75rem; }
+.definition-inline, .definition-name { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.definition-inline { justify-content: space-between; }
+.definition-word { font-family: var(--font-display); font-weight: 800; line-height: 1.1; }
 .definition-phon em { margin-left: .5rem; font-weight: 400; }
-.definition-meaning { margin-top: 1rem; line-height: 1.5; text-wrap: pretty; }
+.definition-meaning { line-height: 1.5; text-wrap: pretty; }
+.definition-meaning strong { display: inline-block; margin-left: .4rem; font-style: italic; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* Two moments */
 .moments { background: var(--primary); color: var(--primary-foreground); overflow: hidden; position: relative; }
@@ -560,10 +563,10 @@ body { background: var(--background); }
 @media (max-width: 639px) { .forma-hero { background: var(--muted); } .forma-hero .hero-photo { top: auto; bottom: 0; height: 45%; object-position: right center; } }
 
 /* Preserve colored homepage surfaces and make their typography white. */
-.home-page .definition-block .section-shell { padding-block: 2.5rem; }
-.home-page .definition-word { font-size: 3rem; line-height: 1.1; }
-.home-page .definition-phon { font-size: 1.25rem; }
-.home-page .definition-meaning { font-size: 1.5rem; }
+.home-page .definition-block .section-shell { padding-block: 1.25rem; }
+.home-page .definition-word { font-size: 1.75rem; line-height: 1.1; }
+.home-page .definition-phon { font-size: 1rem; }
+.home-page .definition-meaning { font-size: 1rem; }
 .home-page .definition-block, .home-page .definition-word,
 .home-page .moment-card, .home-page .showcase, .home-page .showcase .eyebrow,
 .home-page .showcase .section-title { color: var(--surface-white); }
@@ -616,8 +619,8 @@ body { background: var(--background); }
   100% { opacity: 1; transform: translate(var(--star-x),var(--star-y)) rotate(var(--star-turn)); }
 }
 @media (max-width: 639px) {
-  .home-page .definition-word { font-size: 2.5rem; }
-  .home-page .definition-block .section-shell { padding-block: 2rem; }
+  .home-page .definition-word { font-size: 1.5rem; }
+  .home-page .definition-block .section-shell { padding-block: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .product-stage::before, .flavor-art::before, .flavor-band::before { animation: none; transform: rotate(-8deg); }
