@@ -34,6 +34,7 @@ use the editor.
 - Serve portable Forma logos and pouch images from repository files in `public/images` using `/images/` paths, not hosted asset pointers, so external hosts can serve them.
 - Keep product data in `src/lib/products.ts` and reuse `Lineup` on home so flavor information and shopping behavior stay consistent.
 - Shared header and footer belong in the root layout; content pages use shared editorial layout tokens to maintain consistent presentation.
+- Keep About's packaging composition scoped to `.about-packaging`, with fixed image space and no tear effect, so it stays separate from heading text and homepage pouch interactions.
 - Use CSS motion and IntersectionObserver for presentation effects, with reduced-motion support, to avoid heavy animation dependencies.
 - Keep the shared announcement in SiteHeader and flavor-stage styling in global semantic tokens so branding applies across every route and catalog view.
 - Keep StarExplorer on About and HowItWorks on How It Works, not on home; shared sections retain their dedicated-page interactions without cluttering home.
@@ -46,6 +47,7 @@ use the editor.
 - Global bold-brand styles (gradient headings, btn-pop buttons, on-dark sections, page wipe) live in the 'Bold brand layer' of src/styles.css and PageWipe in __root so every route shares them.
 - Scope home colored-surface typography with `.home-page`; keep shared Lineup behavior intact and use CSS star silhouettes for product backdrops.
 - Mount PageScrollEffects in the root for shared reading progress and IntersectionObserver reveals; respect reduced motion and avoid transforming sticky layouts or controls.
+- Apply scroll reveals once to below-fold editorial content; exclude existing Reveal wrappers, interactive star content and horizontal tracks to avoid stacked motion or moving controls.
 - Use PouringPouch for promotional pouch images; pair poured stars through pouch-stars with no fallback flavor, SVG tear clips, and reduced-motion-safe hover/focus/touch states.
 
 - Keep `/blends` as the catalog; redirect old `/pricing` and `/products` listing URLs there while preserving individual product detail URLs. This avoids breaking saved external links.

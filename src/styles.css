@@ -596,7 +596,7 @@ body { background: var(--background); }
 }
 
 /* Lightweight page-wide scroll reveals and reading progress. */
-.scroll-entry { opacity: .35; translate: 0 20px; transition: opacity .7s ease, translate .8s cubic-bezier(.2,.8,.2,1); }
+.scroll-entry { opacity: .65; translate: 0 12px; transition: opacity .6s ease var(--scroll-delay, 0ms), translate .65s cubic-bezier(.2,.8,.2,1) var(--scroll-delay, 0ms); }
 .scroll-entry.scroll-arrived { opacity: 1; translate: 0 0; }
 .page-scroll-progress { position: fixed; bottom: 0; inset-inline: 0; height: 4px; z-index: 60; pointer-events: none; }
 .page-scroll-progress span { display: block; height: 100%; background: var(--gradient-button); transform-origin: left; transform: scaleX(var(--page-progress, 0)); }
@@ -722,3 +722,30 @@ h3:not(.font-display), h4, label, button, .eyebrow { font-family: var(--font-san
 @media (prefers-reduced-motion: reduce) {
   .star-guide-outer, .star-energy-trail { animation: none; }
 }
+
+/* About packaging: a self-contained product composition, clear of editorial copy. */
+.about-packaging { position: relative; isolation: isolate; min-width: 0; overflow: hidden; padding: 1.5rem; border-radius: 24px; background: var(--gradient-teal); color: var(--surface-white); box-shadow: 0 24px 60px -36px var(--primary); }
+.about-packaging-top { display: flex; justify-content: space-between; gap: 1rem; font-size: .875rem; font-weight: 600; border-bottom: 1px solid color-mix(in oklab, var(--surface-white) 25%, transparent); padding-bottom: 1rem; }
+.about-packaging-top span:last-child { white-space: nowrap; }
+.about-packaging-outline { position: absolute; inset: 12% 5% auto; width: 90%; height: 76%; fill: none; stroke: var(--gold); stroke-width: .4; opacity: .3; rotate: -12deg; z-index: -1; pointer-events: none; }
+.about-packaging-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem .75rem; padding-block: 1.5rem; }
+.about-packaging-item { --pack-accent: var(--green); --pack-turn: -9deg; min-width: 0; }
+.about-packaging-item[data-flavor="berry-boost"] { --pack-accent: var(--berry); --pack-turn: 8deg; }
+.about-packaging-item[data-flavor="golden-recovery"] { --pack-accent: var(--gold); --pack-turn: -7deg; }
+.about-packaging-item[data-flavor="chocolate-strawberry"] { --pack-accent: var(--orange); --pack-turn: 9deg; }
+.about-packaging-art { position: relative; display: grid; place-items: center; height: clamp(180px, 17vw, 225px); isolation: isolate; }
+.about-packaging-art::before { content: ""; position: absolute; width: 100%; max-width: 210px; aspect-ratio: 1; background: var(--pack-accent); opacity: .2; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 93%, 50% 71%, 21% 93%, 32% 57%, 2% 35%, 39% 35%); transform: rotate(calc(var(--pack-turn) * -1)); transition: transform .5s, opacity .5s; z-index: -1; }
+.about-packaging-art img { display: block; width: 88%; height: 100%; min-height: 0; max-height: clamp(160px, 15vw, 200px); object-fit: contain; transform: rotate(var(--pack-turn)); filter: drop-shadow(0 14px 10px color-mix(in oklab, var(--primary-brand) 60%, transparent)); transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .5s; }
+.about-packaging-item:hover img { transform: translateY(-8px) rotate(0deg) scale(1.04); filter: drop-shadow(0 18px 12px color-mix(in oklab, var(--primary-brand) 75%, transparent)); }
+.about-packaging-item:hover .about-packaging-art::before { opacity: .4; transform: rotate(var(--pack-turn)) scale(1.08); }
+.about-packaging-label { display: flex; flex-direction: column; align-items: center; gap: .2rem; text-align: center; position: relative; margin-top: .35rem; }
+.about-packaging-label span { display: inline-block; font-size: .75rem; font-weight: 600; border: 1px solid color-mix(in oklab, var(--surface-white) 45%, transparent); padding: .1rem .5rem; border-radius: 4px; }
+.about-packaging-label strong { font-size: .875rem; font-weight: 600; line-height: 1.4; }
+.about-packaging figcaption { display: flex; justify-content: space-between; gap: 1rem; align-items: center; border-top: 1px solid color-mix(in oklab, var(--surface-white) 25%, transparent); padding-top: 1rem; font-size: .875rem; font-weight: 600; }
+.about-packaging figcaption span { font-size: 1.5rem; color: var(--gold); }
+@media (min-width: 640px) and (max-width: 1023px) { .about-packaging { max-width: 620px; width: 100%; justify-self: center; } .about-packaging-art { height: 240px; } }
+@media (max-width: 639px) { .about-packaging { padding: 1.1rem; border-radius: 18px; } .about-packaging-top { font-size: .75rem; } .about-packaging-art { height: 180px; } .about-packaging-grid { gap: 1.25rem .5rem; } }
+@media (prefers-reduced-motion: reduce) { .about-packaging-item:hover img { transform: rotate(var(--pack-turn)); } .about-packaging-item:hover .about-packaging-art::before { transform: rotate(calc(var(--pack-turn) * -1)); } }
+.about-packaging.scroll-arrived .about-packaging-outline path { stroke-dasharray: 400; animation: about-star-trace 1.4s ease-out both; }
+@keyframes about-star-trace { from { stroke-dashoffset: 400; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .about-packaging.scroll-arrived .about-packaging-outline path { animation: none; } }

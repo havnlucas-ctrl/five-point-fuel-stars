@@ -14,6 +14,8 @@
 - [ ] Add the real donation QR code (waiting on the file).
 
 # December website refinements
+- [x] Improve About's packaging display and verify desktop/mobile layout.
+- [x] Add restrained, one-time scroll reveals without moving the home photo or interfering with controls.
 - [x] Restore thick display headings and elevate About's interactive Five Points star.
 - [x] Apply supplied fonts, navigation and Customer Care dropdown.
 - [x] Replace Products listing with Blends and preserve old URLs.
