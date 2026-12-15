@@ -7,7 +7,7 @@ import { ProductShowcase } from "@/components/ProductShowcase";
 import { ComboCards } from "@/components/ComboCards";
 import { type MouseEvent } from "react";
 import hero from "@/assets/forma-performance-stars.jpg";
-import originalStars from "@/assets/hero-stars.jpg";
+import companyPhoto from "@/assets/forma-company-volleyball.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -42,7 +42,7 @@ function Index() {
     <ProductShowcase />
     <Reveal><ComboCards /></Reveal>
     <section className="section-shell grid items-center gap-12 lg:grid-cols-2">
-      <Reveal className="overflow-hidden rounded-lg"><img src={originalStars} alt="Forma green and berry frozen smoothie stars" width={1600} height={1008} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" /></Reveal>
+      <Reveal className="overflow-hidden rounded-lg"><img src={companyPhoto.url} alt="Volleyball player jumping to serve on an indoor court" width={1280} height={1920} loading="lazy" className="aspect-[2/3] max-h-[40rem] w-full object-contain" /></Reveal>
       <Reveal><p className="eyebrow">Our company</p><h2 className="section-title mb-6">Good nutrition.<br />In great shape.</h2><p className="mb-4 leading-relaxed text-muted-foreground">Forma makes pre-blended frozen smoothie stars designed around the two sides of performance: <strong className="text-foreground">fuel before</strong> and <strong className="text-foreground">recovery after.</strong></p><p className="mb-6 leading-relaxed text-muted-foreground">Each five-point star combines real fruits and vegetables with functional nutrition blended throughout. Just add water or milk, blend, and go — no powders to measure, produce to prep, or separate supplement routine.</p><Button asChild variant="outline" className="h-11 gap-6"><Link to="/about">Our Story<ArrowUpRight /></Link></Button></Reveal>
     </section>
     <section className="moments on-dark"><svg className="moments-star moments-star-large" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 61 35 96 35 68 56 79 91 50 70 21 91 32 56 4 35 39 35Z" /></svg><svg className="moments-star moments-star-small" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 61 35 96 35 68 56 79 91 50 70 21 91 32 56 4 35 39 35Z" /></svg><div className="section-shell relative"><Reveal><p className="eyebrow">Why Forma</p><div className="grid gap-6 md:grid-cols-2"><h2 className="section-title">Two moments.<br />One simple format.</h2><p className="max-w-lg text-lg leading-relaxed text-muted-foreground">Built for athletes, gym-goers, college students, and anyone who wants dependable performance nutrition without making a smoothie from scratch.</p></div></Reveal>
