@@ -36,7 +36,7 @@ function Index() {
         <div className="hero-enter flex flex-wrap gap-3"><Button asChild size="lg" className="h-12 gap-6 px-6"><a href="#lineup">Explore Flavors<ArrowRight /></a></Button><Button asChild variant="ghost" className="h-12"><Link to="/how-it-works">How it works<ArrowUpRight /></Link></Button></div>
       </div>
     </section>
-    <section className="definition-block" aria-label="What Forma means"><div className="section-shell"><Reveal className="definition-layout"><div className="definition-entry"><p className="definition-word">for·ma<span className="definition-dot" aria-hidden="true">.</span></p><p className="definition-phon">/ˈfɔr.mə/ <em>noun</em></p></div><div className="definition-description"><p className="definition-meaning">form, shape, figure.</p><p className="definition-tagline">Take shape.<Star aria-hidden="true" /></p></div></Reveal></div></section>
+    <section className="definition-block" aria-label="What Forma means"><div className="section-shell"><Reveal><p className="definition-word">for·ma</p><p className="definition-phon">/ˈfɔr.mə/ <em>noun</em></p><p className="definition-meaning">form, shape, figure. <strong>Take shape.</strong></p></Reveal></div></section>
     <div className="border-y border-border bg-primary text-primary-foreground"><div className="site-container grid grid-cols-2 gap-y-5 py-6 text-sm font-semibold sm:grid-cols-4">{["Real fruits + vegetables", "Functional nutrition", "PRE fuel + POST recovery", "Just add liquid & blend"].map(text => <div key={text} className="flex items-center justify-center gap-2"><Star className="h-4 w-4 fill-current text-gold" />{text}</div>)}</div></div>
     <Reveal><Lineup /></Reveal>
     <ProductShowcase />

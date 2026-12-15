@@ -449,17 +449,10 @@ h1.font-display, .section-title, .grad-text {
 @media (max-width: 639px) { .forma-hero .hero-photo { top: 0; height: 100%; object-position: 72% center; } .forma-hero::after { background: linear-gradient(to top, var(--primary) 30%, color-mix(in oklab, var(--primary) 40%, transparent)); } }
 
 /* Definition */
-.definition-block { background: var(--primary); color: var(--surface-white); border-top: 4px solid var(--energy); }
-.definition-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
+.definition-block { background: var(--primary); color: var(--surface-white); }
 .definition-word { font-family: var(--font-display); font-weight: 800; line-height: 1.1; margin-bottom: .75rem; }
-.definition-dot { color: var(--gold); }
-.definition-phon { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-.definition-phon em { font-size: 1rem; font-style: italic; border: 1px solid color-mix(in oklab, var(--surface-white) 40%, transparent); border-radius: 999px; padding: .2rem .8rem; }
-.definition-description { border-left: 1px solid color-mix(in oklab, var(--surface-white) 30%, transparent); padding-left: 3rem; }
-.definition-meaning { line-height: 1.4; text-wrap: pretty; }
-.definition-tagline { display: flex; align-items: center; gap: 1rem; margin-top: .35rem; font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; color: var(--gold); }
-.definition-tagline svg { width: 1.75rem; height: 1.75rem; stroke-width: 1.5; flex-shrink: 0; }
-@media (max-width: 639px) { .definition-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .definition-description { border-left: 0; border-top: 1px solid color-mix(in oklab, var(--surface-white) 30%, transparent); padding: 1.25rem 0 0; } }
+.definition-phon em { margin-left: .5rem; font-weight: 400; }
+.definition-meaning { margin-top: 1rem; line-height: 1.5; text-wrap: pretty; }
 
 /* Two moments */
 .moments { background: var(--primary); color: var(--primary-foreground); overflow: hidden; position: relative; }
