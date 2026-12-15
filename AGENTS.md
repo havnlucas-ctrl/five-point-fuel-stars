@@ -35,6 +35,7 @@ use the editor.
 - Keep product data in `src/lib/products.ts` and reuse `Lineup` on home so flavor information and shopping behavior stay consistent.
 - Shared header and footer belong in the root layout; content pages use shared editorial layout tokens to maintain consistent presentation.
 - Scope footer presentation to `.site-footer` and its grouped navigation, with one bottom legal area, so footer refinements do not affect page content.
+- Scope About reading columns, heading scale, section dividers and closing layout to `.about-page`; preserve shared star interactions and quiet packaging so cleanup stays presentation-only.
 - Keep About's packaging composition scoped to `.about-packaging`, with fixed image space and no tear effect, so it stays separate from heading text and homepage pouch interactions.
 - Use CSS motion and IntersectionObserver for presentation effects, with reduced-motion support, to avoid heavy animation dependencies.
 - Keep the shared announcement in SiteHeader and flavor-stage styling in global semantic tokens so branding applies across every route and catalog view.

@@ -14,6 +14,7 @@
 - [ ] Add the real donation QR code (waiting on the file).
 
 # December website refinements
+- [x] Clean and organize About with consistent reading columns, simpler section transitions, and desktop/mobile verification.
 - [x] Simplify the Forma definition to clean text without decorative accents; verify desktop/mobile.
 - [x] Improve About's packaging display and verify desktop/mobile layout.
 - [x] Add restrained, one-time scroll reveals without moving the home photo or interfering with controls.

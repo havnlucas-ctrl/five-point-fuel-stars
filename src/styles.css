@@ -725,6 +725,36 @@ h3:not(.font-display), h4, label, button, .eyebrow { font-family: var(--font-san
   .star-guide-outer, .star-energy-trail { animation: none; }
 }
 
+/* About: consistent reading columns and quiet section boundaries. */
+.about-page { background: var(--background); }
+.about-page .section-shell { max-width: 1100px; padding-block: clamp(3rem, 6vw, 4.5rem); }
+.about-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.about-intro-copy { min-width: 0; }
+.about-intro h1 { font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1.12; margin-bottom: 1.5rem; }
+.about-copy { font-size: 1.0625rem; line-height: 1.85; color: var(--muted-foreground); max-width: 62ch; }
+.about-copy + .about-copy { margin-top: 1rem; }
+.about-page .section-title { font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.2; background-image: none; color: var(--foreground); }
+.about-editorial { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.about-mission { background: var(--primary); }
+.about-mission .section-title, .about-mission .about-copy { color: var(--surface-white); }
+.about-section-heading { max-width: 740px; margin-bottom: 2.5rem; }
+.about-section-heading .about-copy { margin-top: 1rem; }
+.about-moments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+.about-moment { border-top: 3px solid var(--energy); padding-top: 1.5rem; }
+.about-moment-post { border-color: var(--orange); }
+.about-moment h3 { font-size: 1.25rem; line-height: 1.4; margin-bottom: 1rem; }
+.about-ingredients, .about-values, .about-closing { border-top: 1px solid var(--border); }
+.about-values .star-experience { margin-top: 2.5rem; }
+.about-closing { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.about-closing .about-copy { max-width: 52ch; margin-top: 1rem; }
+.about-closing > a { flex-shrink: 0; }
+@media (max-width: 767px) {
+  .about-intro, .about-editorial, .about-moments { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .about-intro { gap: 2.5rem; }
+  .about-closing { flex-direction: column; align-items: flex-start; }
+  .about-values .star-experience { margin-top: 1.5rem; }
+}
+
 /* About packaging: quiet, static bags on the page's cream background. */
 .about-packaging { min-width: 0; width: 100%; max-width: 560px; justify-self: center; }
 .about-packaging-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
