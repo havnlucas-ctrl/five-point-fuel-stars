@@ -449,7 +449,7 @@ h1.font-display, .section-title, .grad-text {
 @media (max-width: 639px) { .forma-hero .hero-photo { top: 0; height: 100%; object-position: 72% center; } .forma-hero::after { background: linear-gradient(to top, var(--primary) 30%, color-mix(in oklab, var(--primary) 40%, transparent)); } }
 
 /* Definition */
-.definition-block { background: var(--primary); color: var(--surface-white); }
+.definition-block { background: linear-gradient(115deg, var(--orange) 10%, color-mix(in oklab, var(--orange) 78%, var(--energy)) 100%); color: var(--surface-white); }
 .definition-word { font-family: var(--font-display); font-weight: 800; line-height: 1.1; margin-bottom: .75rem; }
 .definition-phon em { margin-left: .5rem; font-weight: 400; }
 .definition-meaning { margin-top: 1rem; line-height: 1.5; text-wrap: pretty; }
