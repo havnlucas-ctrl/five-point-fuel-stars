@@ -58,7 +58,7 @@ function ProductPage() {
           <div role="radiogroup" aria-label="Longer-term plans" className="mb-8 grid gap-3 sm:grid-cols-2">{plans.map(o => <OptionCard key={o.id} o={o} selected={o.id === optId} onSelect={() => setOptId(o.id)} />)}</div></>}
 
         <div className="mb-8 flex flex-wrap items-center gap-3">
-          <PurchaseButton slug={product.slug} optionId={option.id} size="lg" className="h-12 flex-1 justify-between px-6 sm:max-w-xs"><span>Add to cart · {formatPrice(option.price)}</span><ShoppingBag /></PurchaseButton>
+          <PurchaseButton slug={product.slug} optionId={option.id} size="lg" className="h-12 flex-1 justify-between gap-3 px-6 sm:max-w-sm"><span>Buy on VE Marketplace · {formatPrice(option.price)}</span><ShoppingBag /></PurchaseButton>
         </div>
 
         {flavor && <div className="border-y border-border py-6"><p className="mb-3 text-xs font-semibold uppercase tracking-widest">Functional nutrition</p><ul className="grid gap-2 text-sm sm:grid-cols-2">{flavor.fx.map(x => <li key={x} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />{x}</li>)}</ul><p className="mt-5 text-sm font-semibold">{flavor.tags}</p></div>}

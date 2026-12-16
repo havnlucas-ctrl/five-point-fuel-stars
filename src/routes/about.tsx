@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StarExplorer } from "@/components/StarExplorer";
-import { lineup } from "@/lib/products";
+import { MomentCards, PackagingStack, QualityPillars } from "@/components/AboutInteractive";
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [{ title: "About Forma — Purposeful Nutrition. Simple Routines." }, { name: "description", content: "Meet Forma, a student-led frozen smoothie concept for fuel and recovery, and explore our mission and five brand values." }, { property: "og:title", content: "About Forma — Take Shape" }, { property: "og:description", content: "Two sides of performance. One simple routine. Discover the mission behind Forma." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: AboutPage,
@@ -16,11 +16,7 @@ function AboutPage() {
         <p className="about-copy">At Forma, we believe fueling your body shouldn't require a complicated routine. Frozen smoothie stars bring real fruits, vegetables, and functional nutrition into one convenient format.</p>
         <Button asChild size="lg" className="mt-7 h-auto min-h-12 whitespace-normal"><Link to="/team">Meet the Whole Team!<ArrowUpRight /></Link></Button>
       </div>
-      <figure className="about-packaging" aria-label="The four Forma blends">
-        <div className="about-packaging-grid">{lineup.map((f, i) => <div key={f.slug} className="about-packaging-item">
-          <div className="about-packaging-art"><img src={f.img} alt={`${f.name} package`} width={500} height={760} fetchPriority={i === 0 ? "high" : "auto"} /></div>
-        </div>)}</div>
-      </figure>
+      <PackagingStack />
     </section>
 
     <section className="on-dark about-mission">
@@ -35,25 +31,17 @@ function AboutPage() {
         <h2 className="section-title">Two Sides of Performance. One Simple Routine.</h2>
         <p className="about-copy">Your body needs different things at different times. Forma is designed around both.</p>
       </div>
-      <div className="about-moments">
-        <div className="about-moment about-moment-pre">
-          <h3>PRE: Energy &amp; Performance</h3>
-          <p className="about-copy">Refreshing, fruit-forward smoothies formulated with functional ingredients to support energy, hydration, and performance before you move.</p>
-        </div>
-        <div className="about-moment about-moment-post">
-          <h3>POST: Protein &amp; Recovery</h3>
-          <p className="about-copy">Made for Your Kind of Momentum. Early mornings, long days, tough workouts, and everything in between. Forma makes it easier to work purposeful nutrition into your day without adding another complicated routine.</p>
-          <p className="about-copy">Keep your stars frozen until you're ready. Add water or milk, blend, and enjoy a smoothie without starting from scratch. Less time preparing. More time moving.</p>
-        </div>
-      </div>
+      <MomentCards />
+    </section>
+
+    <section className="section-shell about-editorial about-momentum">
+      <h2 className="section-title">Made for Your Kind of Momentum.</h2>
+      <p className="about-copy">Early mornings, long days, tough workouts, and everything in between. Forma makes it easier to work purposeful nutrition into your day without adding another complicated routine.</p>
     </section>
 
     <section className="section-shell about-editorial about-ingredients">
-      <h2 className="section-title">Real Ingredients. Purposeful Nutrition.</h2>
-      <div>
-        <p className="about-copy">We bring real fruits and vegetables together with functional nutrition in thoughtfully developed recipes. Every blend has a purpose, whether it's a refreshing start before training or a protein-rich option after.</p>
-        <p className="about-copy">No separate powders to measure. No handful of ingredients to combine. Just one convenient format designed to make your routine simpler.</p>
-      </div>
+      <div><h2 className="section-title">Real Ingredients. Purposeful Nutrition.</h2><p className="about-copy about-pillars-hint">Open each pillar to see what goes into every star.</p></div>
+      <QualityPillars />
     </section>
 
     <section className="section-shell about-values">

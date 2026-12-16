@@ -26,3 +26,10 @@
 - [x] Add Terms and Privacy with accurate hosting and analytics disclosures.
 - [x] Add supplied Instagram and TikTok profile links.
 - [x] Verify desktop/mobile flows and purchase selections.
+
+# December 16 updates
+- [x] Bag icon and info drawer in the header (marketplace address pending from user; opens Blends meanwhile).
+- [x] Team cards expand so no text is cut off.
+- [x] "View Full Details" on Blends individual flavors.
+- [x] About: interactive packaging stack, PRE/POST cards, quality pillars.
+- [x] How It Works intro copy under "Ready for your routine."

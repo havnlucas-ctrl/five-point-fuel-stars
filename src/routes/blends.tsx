@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, Star } from "lucide-react";
+import { ArrowRight, Plus, Star } from "lucide-react";
 import { combos, findProduct, formatPrice, lineup, type PurchaseOption } from "@/lib/products";
 import { PurchaseButton } from "@/components/PurchaseButton";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/blends")({
   component: BlendsPage,
 });
 
-function BuyCard({ slug, name, desc, images, options, flavorClass, extra }: { slug: string; name: string; desc: string; images: string[]; options: PurchaseOption[]; flavorClass?: string | undefined; extra?: string | undefined }) {
+function BuyCard({ slug, name, desc, images, options, flavorClass, extra, details }: { slug: string; name: string; desc: string; images: string[]; options: PurchaseOption[]; flavorClass?: string | undefined; extra?: string | undefined; details?: boolean }) {
   const [optId, setOptId] = useState(options[0]?.id ?? "");
   const opt = options.find(o => o.id === optId) ?? options[0];
   if (!opt) return null;
@@ -25,7 +25,8 @@ function BuyCard({ slug, name, desc, images, options, flavorClass, extra }: { sl
     <div className="flex flex-1 flex-col p-6">
       <h3 className="font-display text-2xl">{name}</h3>
       {extra && <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{extra}</p>}
-      <p className="mb-5 mt-3 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+      <p className={cn("mt-3 text-sm leading-relaxed text-muted-foreground", details ? "mb-4" : "mb-5")}>{desc}</p>
+      {details && <Button asChild variant="outline" className="mb-5 w-full justify-between"><Link to="/products/$slug" params={{ slug }} aria-label={`View full details for ${name}`}>View Full Details<ArrowRight /></Link></Button>}
       <div role="radiogroup" aria-label={`${name} size`} className="mb-5 grid grid-cols-2 gap-2">{options.map(o => <Button variant="outline" key={o.id} type="button" role="radio" aria-checked={o.id === optId} onClick={() => { setOptId(o.id); }} className={cn("blender-choice text-left", o.id === optId && "is-selected")}><span className="block text-sm font-semibold">{o.label}</span><span className="block text-xs text-muted-foreground">{o.detail}</span></Button>)}</div>
       <div className="mt-auto flex items-center justify-between gap-4"><p className="font-display text-3xl" aria-live="polite">{formatPrice(opt.price)}</p><PurchaseButton slug={slug} optionId={opt.id} className="gap-2">Add to cart<Plus /></PurchaseButton></div>
     </div>
@@ -37,7 +38,7 @@ function BlendsPage() {
   return <main className="blends-page">
     <section className="section-shell pb-6"><p className="eyebrow">Blends</p><h1 className="font-display text-5xl leading-tight md:text-6xl">Our products. Small stars. Big purpose.</h1><p className="mt-5 max-w-xl text-muted-foreground">Choose a single flavor, pair PRE with POST in a combo, or stock up with a longer-term plan.</p></section>
     <section className="section-shell" aria-labelledby="p-flavors"><p className="eyebrow">01</p><h2 id="p-flavors" className="section-title mb-8">Individual Flavors</h2>
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">{lineup.map(f => <BuyCard key={f.slug} slug={f.slug} name={f.name} desc={f.desc} images={[f.img]} options={f.options} flavorClass={f.color.split(" ")[0]} extra={`${f.type}-Workout`} />)}</div>
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">{lineup.map(f => <BuyCard key={f.slug} slug={f.slug} name={f.name} desc={f.desc} images={[f.img]} options={f.options} flavorClass={f.color.split(" ")[0]} extra={`${f.type}-Workout`} details />)}</div>
     </section>
     <section className="section-shell" aria-labelledby="p-combos"><p className="eyebrow">02</p><h2 id="p-combos" className="section-title mb-8">Combo Packs</h2>
       <div className="grid gap-5 md:grid-cols-2">{combos.map(c => { const p = findProduct(c.slug); if (!p) return null; const names = c.pair.map(s => lineup.find(l => l.slug === s)?.name).join(" + "); return <BuyCard key={c.slug} slug={c.slug} name={c.name} desc={c.desc} images={p.images} options={p.options.filter(o => o.kind === "one-time")} extra={`Includes ${names}`} />; })}</div>

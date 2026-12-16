@@ -3,6 +3,7 @@ import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Announcement } from "@/components/Announcement";
+import { BagDrawer } from "@/components/BagDrawer";
 
 const storyLinks = [{ label: "About", to: "/about" }, { label: "The Team", to: "/team" }, { label: "Newsletter", to: "/newsletter" }, { label: "Donations", to: "/donations" }] as const;
 const careLinks = [{ label: "Contact Us", to: "/contact" }, { label: "Return & Refund Policy", to: "/returns" }, { label: "Product Warranty Policy", to: "/warranty" }, { label: "FAQ", to: "/faq" }] as const;
@@ -21,7 +22,7 @@ export function SiteHeader() {
           <div className="nav-dropdown invisible absolute right-0 top-full min-w-64 rounded-lg border border-border bg-background p-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">{group.links.map(n => <Button asChild variant="ghost" key={n.to} className="w-full justify-start"><Link to={n.to}>{n.label}</Link></Button>)}</div>
         </div>)}
       </nav>
-      <div className="flex items-center gap-2"><Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="lg:hidden">{open ? <X /> : <Menu />}</Button></div>
+      <div className="flex items-center gap-2"><BagDrawer /><Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="lg:hidden">{open ? <X /> : <Menu />}</Button></div>
     </div>
     {open && <nav id="mobile-menu" aria-label="Mobile navigation" className="mobile-menu max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-border bg-background px-6 py-5 lg:hidden">
       {nav.map(n => <Button asChild variant="ghost" key={n.to} className="h-12 w-full justify-between"><Link to={n.to}>{n.label}<ArrowUpRight /></Link></Button>)}
