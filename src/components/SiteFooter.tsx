@@ -10,6 +10,6 @@ export function SiteFooter() {
     <nav aria-label="Footer customer care"><p>Customer Care</p><Link to="/contact">Contact Us</Link><Link to="/returns">Return &amp; Refund Policy</Link><Link to="/warranty">Product Warranty Policy</Link><Link to="/faq">FAQ</Link></nav>
    </div>
   </div>
-  <div className="site-container footer-bottom"><div className="footer-meta"><span>© Forma · Take Shape.</span><nav aria-label="Legal"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></nav></div><p>This Virtual Enterprise online store is for educational purposes only (2025-2026 – Forma)</p></div>
+  <div className="site-container footer-bottom"><div className="footer-meta"><span>© Forma · Take Shape.</span><nav aria-label="Legal"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></nav></div><p>Disclaimer: This Virtual Enterprise online store is for educational purposes only (2025-2026 – Forma).</p></div>
  </footer>;
 }
