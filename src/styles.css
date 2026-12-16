@@ -812,3 +812,12 @@ h3:not(.font-display), h4, label, button, .eyebrow { font-family: var(--font-san
 .team-reveal > span { min-height: 0; overflow: hidden; line-height: 1.5; }
 .team-member:hover .team-reveal, .team-member:focus .team-reveal, .team-member:focus-visible .team-reveal { grid-template-rows: 1fr; max-height: none; opacity: 1; margin-top: .35rem; }
 @media (hover: none) { .team-reveal { grid-template-rows: 1fr; opacity: 1; margin-top: .35rem; } }
+
+/* How It Works: brand color bands and photo */
+.how-hero { background: linear-gradient(135deg, color-mix(in oklab, var(--gold) 55%, var(--background)), color-mix(in oklab, var(--orange) 38%, var(--background))); }
+.how-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.how-hero .text-muted-foreground { color: var(--foreground); }
+.how-hero-photo { display: block; width: 100%; max-width: 26rem; justify-self: end; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; box-shadow: 0 24px 40px -24px color-mix(in oklab, var(--primary) 60%, transparent); }
+.how-page .routine { background: linear-gradient(170deg, color-mix(in oklab, var(--energy) 12%, var(--background)), color-mix(in oklab, var(--orange) 16%, var(--background))); }
+.how-page .blender-studio { background: radial-gradient(40% 50% at 50% 50%, color-mix(in oklab, var(--accent-liquid) 18%, transparent), transparent 70%), linear-gradient(160deg, color-mix(in oklab, var(--green) 22%, var(--background)), color-mix(in oklab, var(--gold) 26%, var(--background))); }
+@media (max-width: 767px) { .how-hero-grid { grid-template-columns: minmax(0, 1fr); } .how-hero-photo { justify-self: center; max-width: 100%; aspect-ratio: 4 / 3; } }

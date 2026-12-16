@@ -28,8 +28,9 @@
 - [x] Verify desktop/mobile flows and purchase selections.
 
 # December 16 updates
-- [x] Bag icon and info drawer in the header (marketplace address pending from user; opens Blends meanwhile).
+- [x] Bag icon and info drawer in the header (no marketplace wording; opens Blends).
 - [x] Team cards expand so no text is cut off.
 - [x] "View Full Details" on Blends individual flavors.
 - [x] About: interactive packaging stack, PRE/POST cards, quality pillars.
 - [x] How It Works intro copy under "Ready for your routine."
+- [x] How It Works: brand color backgrounds and blender photo.
