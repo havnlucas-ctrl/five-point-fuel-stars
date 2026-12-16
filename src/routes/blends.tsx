@@ -6,6 +6,7 @@ import { PurchaseButton } from "@/components/PurchaseButton";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { PouringPouch } from "@/components/PouringPouch";
+import { BlendHelper } from "@/components/BlendHelper";
 
 export const Route = createFileRoute("/blends")({
   head: () => ({ meta: [
@@ -36,7 +37,7 @@ function BuyCard({ slug, name, desc, images, options, flavorClass, extra, detail
 function BlendsPage() {
   const plans = combos.map(c => ({ c, opts: findProduct(c.slug)?.options.filter(o => o.kind === "plan") ?? [] }));
   return <main className="blends-page">
-    <section className="section-shell pb-6"><p className="eyebrow">Blends</p><h1 className="font-display text-5xl leading-tight md:text-6xl">Our products. Small stars. Big purpose.</h1><p className="mt-5 max-w-xl text-muted-foreground">Choose a single flavor, pair PRE with POST in a combo, or stock up with a longer-term plan.</p></section>
+    <section className="section-shell blends-intro pb-6"><div><p className="eyebrow">Blends</p><h1 className="font-display text-5xl leading-tight md:text-6xl">Our products. Small stars. Big purpose.</h1><p className="mt-5 max-w-xl text-muted-foreground">Choose a single flavor, pair PRE with POST in a combo, or stock up with a longer-term plan.</p></div><div className="blend-helper-intro"><p>Not sure where to start?</p><BlendHelper /><span>Get a quick answer and a link to the right blend.</span></div></section>
     <section className="section-shell" aria-labelledby="p-flavors"><p className="eyebrow">01</p><h2 id="p-flavors" className="section-title mb-8">Individual Flavors</h2>
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">{lineup.map(f => <BuyCard key={f.slug} slug={f.slug} name={f.name} desc={f.desc} images={[f.img]} options={f.options} flavorClass={f.color.split(" ")[0]} extra={`${f.type}-Workout`} details />)}</div>
     </section>

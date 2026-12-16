@@ -34,3 +34,5 @@
 - [x] About: interactive packaging stack, PRE/POST cards, quality pillars.
 - [x] How It Works intro copy under "Ready for your routine."
 - [x] How It Works: brand color backgrounds and blender photo.
+- [x] Add an AI-powered Forma product helper to Blends with grounded answers and product links.
+- [x] Remove the blender photo from How It Works.
