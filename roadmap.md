@@ -36,3 +36,6 @@
 - [x] How It Works: brand color backgrounds and blender photo.
 - [x] Add an AI-powered Forma product helper to Blends with grounded answers and product links.
 - [x] Remove the blender photo from How It Works.
+
+# Customer Care cleanup
+- [x] Simplify Contact, Returns, Warranty and FAQ with consistent navigation and readable layouts; verify desktop/mobile navigation and existing demo form.

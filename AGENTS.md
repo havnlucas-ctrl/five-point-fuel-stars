@@ -57,3 +57,5 @@ use the editor.
 - Use native horizontal scrolling with pointer drag, horizontal trackpad gestures, keyboard and arrow controls for ProductShowcase; never intercept vertical wheel events, so page scrolling remains uninterrupted.
 - Keep legal statements in the shared legal content module aligned with actual demo forms, external purchase links, hosting and visitor analytics; never claim an internal cart or zero technical collection.
 - Ground the Blends AI helper in the shared product and FAQ modules through a server-only streamed Responses call; validate its structured answer and render only catalog-approved product links.
+
+- Keep Contact, Returns, Warranty and FAQ in shared CarePage with scoped `.care-page` styles and active local navigation, so support pages stay consistent without changing other editorial pages.

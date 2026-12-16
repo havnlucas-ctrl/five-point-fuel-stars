@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Mail } from "lucide-react";
-import { Page } from "@/components/Page";
-import { CareLinks } from "@/components/PolicyPage";
+import { CarePage } from "@/components/PolicyPage";
 import { Button } from "@/components/ui/button";
 
 const d = "Contact Forma at forma.ca@outlook.com for orders, returns, warranty claims and questions.";
@@ -17,7 +16,7 @@ function Contact() {
     e.preventDefault();
     setOpened(true);
   };
-  return <Page title="Contact"><CareLinks />
+  return <CarePage title="Contact">
     <p>Questions about an order, a return, or a warranty claim? Our team reviews requests within 24–48 hours.</p>
     <a href="mailto:forma.ca@outlook.com" className="inline-flex items-center gap-3 font-semibold"><Mail className="h-5 w-5" />forma.ca@outlook.com</a>
     <form onSubmit={submit} className="grid gap-4 rounded-lg border border-border p-6 text-base sm:grid-cols-2">
@@ -28,5 +27,5 @@ function Contact() {
       <div className="sm:col-span-2"><Button type="submit" size="lg" className="h-12 px-6">Send message</Button>
       <p className="mt-3 text-sm text-muted-foreground" role="status">{opened ? "Demo message complete—your information hasn’t been sent or saved." : "Demo only—please don’t enter real personal information. This form doesn’t send or save your message."}</p></div>
     </form>
-  </Page>;
+  </CarePage>;
 }

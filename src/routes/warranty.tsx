@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Page } from "@/components/Page";
-import { CareLinks, PolicySection as S } from "@/components/PolicyPage";
+import { CarePage, PolicySection as S } from "@/components/PolicyPage";
 
 const d = "FORMA's freshness and delivery warranty, coverage timeframes, remedies, exclusions and how to submit a claim.";
 export const Route = createFileRoute("/warranty")({
   head: () => ({ meta: [{ title: "Product Warranty Policy — Forma" }, { name: "description", content: d }, { property: "og:title", content: "Product Warranty Policy — Forma" }, { property: "og:description", content: d }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
-  component: () => <Page title="Product Warranty Policy"><CareLinks />
+  component: () => <CarePage title="Product Warranty Policy">
     <p>FORMA products are engineered to support an active lifestyle without compromise.</p>
     <S title="Express Freshness & Delivery Warranty"><p>FORMA guarantees that frozen products will arrive completely frozen, fully intact, and free from manufacturing or packaging defects.</p></S>
     <S title="Implied Warranty"><p>FORMA guarantees that products delivered are wholesome, unadulterated, accurately labeled with functional ingredient dosages, and fit for human consumption, subject to applicable laws.</p></S>
@@ -14,5 +13,5 @@ export const Route = createFileRoute("/warranty")({
     <S title="How to Submit a Warranty Claim"><ol><li>Have the order confirmation, receipt, or package lot/expiration code ready.</li><li>Contact <a className="font-semibold text-foreground underline" href="mailto:forma.ca@outlook.com">forma.ca@outlook.com</a> or the support line with details and clear images of the issue.</li><li>Claims will be processed within two business days.</li></ol></S>
     <S title="Warranty Exclusions"><ul><li>Spoilage or thawing caused by improper customer storage after delivery.</li><li>Damage caused by misuse, alteration, or combining the product with non-intended appliances.</li><li>Personal flavor preferences when the product meets all quality and safety specifications.</li></ul></S>
     <S title="Compliance"><p>FORMA complies with applicable state and federal regulatory standards governing food production, consumer safety, and warranty disclosures. Rights under implied warranties may vary depending on state regulations.</p></S>
-  </Page>,
+  </CarePage>,
 });
