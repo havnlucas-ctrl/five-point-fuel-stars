@@ -39,3 +39,6 @@
 
 # Customer Care cleanup
 - [x] Simplify Contact, Returns, Warranty and FAQ with consistent navigation and readable layouts; verify desktop/mobile navigation and existing demo form.
+
+# Scroll refinements
+- [x] Add restrained editorial heading accents without altering existing reveals, product controls or vertical scrolling; check reduced motion.

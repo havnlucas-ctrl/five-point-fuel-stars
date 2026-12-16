@@ -59,3 +59,5 @@ use the editor.
 - Ground the Blends AI helper in the shared product and FAQ modules through a server-only streamed Responses call; validate its structured answer and render only catalog-approved product links.
 
 - Keep Contact, Returns, Warranty and FAQ in shared CarePage with scoped `.care-page` styles and active local navigation, so support pages stay consistent without changing other editorial pages.
+
+- Add scroll accents only as pointer-transparent heading decoration in PageScrollEffects; exclude product tracks and interactive stages so existing reveals and controls retain their motion.

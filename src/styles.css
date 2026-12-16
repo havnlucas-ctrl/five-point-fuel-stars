@@ -603,6 +603,10 @@ body { background: var(--background); }
 /* Lightweight page-wide scroll reveals and reading progress. */
 .scroll-entry { opacity: .65; translate: 0 12px; transition: opacity .6s ease var(--scroll-delay, 0ms), translate .65s cubic-bezier(.2,.8,.2,1) var(--scroll-delay, 0ms); }
 .scroll-entry.scroll-arrived { opacity: 1; translate: 0 0; }
+.scroll-accent { position: relative; }
+.scroll-accent::after { content: ""; position: absolute; left: 0; bottom: -.4rem; width: 3rem; height: 3px; border-radius: 999px; background: var(--gradient-heading); transform: scaleX(0); transform-origin: left; transition: transform .65s ease; pointer-events: none; }
+.scroll-accent.scroll-arrived::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .scroll-accent::after { display: none; transition: none; } }
 .page-scroll-progress { position: fixed; bottom: 0; inset-inline: 0; height: 4px; z-index: 60; pointer-events: none; }
 .page-scroll-progress span { display: block; height: 100%; background: var(--gradient-button); transform-origin: left; transform: scaleX(var(--page-progress, 0)); }
 .pouring-pouch { overflow: visible; isolation: isolate; outline: none; cursor: pointer; touch-action: manipulation; }
