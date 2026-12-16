@@ -814,16 +814,16 @@ h3:not(.font-display), h4, label, button, .eyebrow { font-family: var(--font-san
 @media (hover: none) { .team-reveal { grid-template-rows: 1fr; opacity: 1; margin-top: .35rem; } }
 
 /* How It Works: brand color bands and photo */
-.how-hero { background: linear-gradient(135deg, color-mix(in oklab, var(--gold) 55%, var(--background)), color-mix(in oklab, var(--orange) 38%, var(--background))); }
+.how-hero { background: var(--gradient-teal); color: var(--primary-foreground); }
 .how-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.how-hero .text-muted-foreground { color: var(--foreground); }
+.how-hero .text-muted-foreground, .how-hero a { color: var(--primary-foreground); }
 .how-hero-photo { display: block; width: 100%; max-width: 26rem; justify-self: end; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; box-shadow: 0 24px 40px -24px color-mix(in oklab, var(--primary) 60%, transparent); }
 .how-page .routine { background: linear-gradient(170deg, color-mix(in oklab, var(--energy) 12%, var(--background)), color-mix(in oklab, var(--orange) 16%, var(--background))); }
 .how-page .blender-studio { background: radial-gradient(40% 50% at 50% 50%, color-mix(in oklab, var(--accent-liquid) 18%, transparent), transparent 70%), linear-gradient(160deg, color-mix(in oklab, var(--gold) 30%, var(--background)), color-mix(in oklab, var(--primary) 12%, var(--background))); }
 @media (max-width: 767px) { .how-hero-grid { grid-template-columns: minmax(0, 1fr); } .how-hero-photo { justify-self: center; max-width: 100%; aspect-ratio: 4 / 3; } }
 
 /* Header bag button */
-.bag-button { width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); box-shadow: 0 6px 14px -8px var(--primary); transition: transform .2s ease, background .2s ease; }
-.bag-button:hover, .bag-button:focus-visible { background: var(--gradient-button); color: var(--primary-foreground); transform: translateY(-2px); }
+.bag-button { width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--gradient-heading); color: var(--primary-foreground); box-shadow: 0 6px 14px -8px var(--energy); transition: transform .2s ease, background .2s ease; }
+.bag-button:hover, .bag-button:focus-visible { background: var(--gradient-heading); filter: brightness(1.08); color: var(--primary-foreground); transform: translateY(-2px); }
 .bag-button svg { width: 1.25rem; height: 1.25rem; }
 @media (prefers-reduced-motion: reduce) { .bag-button:hover { transform: none; } }
