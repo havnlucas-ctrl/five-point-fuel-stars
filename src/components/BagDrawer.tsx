@@ -10,7 +10,7 @@ export function BagDrawer() {
   const path = useRouterState({ select: s => s.location.pathname });
   useEffect(() => { setOpen(false); }, [path]);
   return <Sheet open={open} onOpenChange={setOpen}>
-    <SheetTrigger asChild><Button variant="ghost" size="icon" aria-label="Open shopping bag"><ShoppingBag /></Button></SheetTrigger>
+    <SheetTrigger asChild><Button variant="ghost" size="icon" aria-label="Open shopping bag" className="bag-button"><ShoppingBag strokeWidth={2.25} /></Button></SheetTrigger>
     <SheetContent side="right" className="bag-drawer flex w-[min(100vw,24rem)] flex-col gap-6 sm:max-w-sm">
       <SheetHeader className="text-left">
         <SheetTitle className="font-display text-3xl">Your bag</SheetTitle>
